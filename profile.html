@@ -592,7 +592,7 @@ async function loadUserDetails(userEmail) {
         const token = getAuthToken();
 
         const response = await fetch(
-            `http://localhost:3000/api/user/${encodeURIComponent(userEmail)}`,
+            `https://royal-bites-api.onrender.com/api/user/${encodeURIComponent(userEmail)}`,
             {
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -672,7 +672,7 @@ async function loadOrderHistory() {
         const token = getAuthToken();
 
         const response = await fetch(
-            'http://localhost:3000/api/orders',
+            'https://royal-bites-api.onrender.com/api/orders',
             {
                 headers: {
                     'Authorization': `Bearer ${token}`

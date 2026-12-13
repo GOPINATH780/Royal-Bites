@@ -36,7 +36,7 @@ router.post('/api/reset-password', async (req, res) => {
         await user.save();
 
         // Send reset email
-        const resetLink = `http://localhost:3000/reset-password.html?token=${resetToken}`;
+        const resetLink = `https://royal-bites-api.onrender.com/reset-password.html?token=${resetToken}`;
         const mailOptions = {
             from: 'your-email@gmail.com',
             to: email,

@@ -187,7 +187,7 @@ async function proceedToCheckout() {
     try {
         await loadRazorpay();
 
-        const response = await fetch('http://localhost:3000/api/payment/create-order', {
+        const response = await fetch('https://royal-bites-api.onrender.com/api/payment/create-order', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -267,7 +267,7 @@ async function handlePaymentSuccess(response, createdOrder) {
         const token = getAuthToken();
         if (!token) throw new Error('Login session not found.');
 
-        const verificationResponse = await fetch('http://localhost:3000/api/payment/verify', {
+        const verificationResponse = await fetch('https://royal-bites-api.onrender.com/api/payment/verify', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

@@ -180,7 +180,7 @@ async function openRazorpay() {
 
         // CREATE ORDER THROUGH BACKEND
         const orderResponse = await fetch(
-            'http://localhost:3000/api/payment/create-order',
+            'https://royal-bites-api.onrender.com/api/payment/create-order',
             {
                 method: 'POST',
 
@@ -292,7 +292,7 @@ async function handlePaymentSuccess(
 
         // VERIFY PAYMENT THROUGH BACKEND
         const verificationResponse = await fetch(
-            'http://localhost:3000/api/payment/verify',
+            'https://royal-bites-api.onrender.com/api/payment/verify',
             {
                 method: 'POST',
 
