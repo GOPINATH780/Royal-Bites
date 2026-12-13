@@ -1,15 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - FoodieServes</title>
+
+    <title>Register - Royal Bites</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'DM Sans', sans-serif;
         }
 
         body {
@@ -17,50 +24,67 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: url(images/burger.jpg) no-repeat;
+            background: url(images/register.jpg) no-repeat;
             background-size: cover;
             background-position: center;
         }
 
+        /* Dark Glass Card */
+
         .wrapper {
             width: 420px;
-            background: transparent;
-            border: 2px solid rgba(255, 255, 255, .2);
+            background: rgba(0, 0, 0, 0.58);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             backdrop-filter: blur(20px);
-            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
-            color: #fff;
-            border-radius: 10px;
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            color: #F7F2E8;
+            border-radius: 14px;
             padding: 30px 40px;
         }
 
+        /* Heading */
+
         .wrapper h1 {
+            font-family: 'Playfair Display', serif;
             font-size: 36px;
             text-align: center;
+            color: #F1D889;
         }
+
+        /* Input Fields */
 
         .wrapper .input-box {
             position: relative;
             width: 100%;
             height: 50px;
-            margin: 30px 0;
+            margin: 25px 0;
         }
 
         .input-box input {
             width: 100%;
             height: 100%;
-            background: transparent;
-            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             outline: none;
-            border: 2px solid rgba(255, 255, 255, .2);
             border-radius: 40px;
             font-size: 16px;
-            color: #fff;
+            color: #FFFFFF;
             padding: 20px 45px 20px 20px;
+            transition: 0.3s ease;
         }
 
         .input-box input::placeholder {
-            color: #fff;
+            color: #D2C7A5;
         }
+
+        .input-box input:focus {
+            border-color: #D4AF37;
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.12);
+        }
+
+        /* Input Icons */
 
         .input-box i {
             position: absolute;
@@ -68,37 +92,54 @@
             top: 50%;
             transform: translateY(-50%);
             font-size: 20px;
+            color: #D4AF37;
         }
+
+        /* Register Button */
 
         .wrapper .btn {
             width: 100%;
-            height: 45px;
-            background: #fff;
-            border: none;
+            height: 48px;
+            background: linear-gradient(135deg, #D4AF37, #F1D889);
+            border: 1px solid #D4AF37;
             outline: none;
             border-radius: 40px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.18);
             cursor: pointer;
             font-size: 16px;
-            color: #333;
-            font-weight: 600;
+            color: #080808;
+            font-weight: 800;
+            transition: all 0.3s ease;
         }
+
+        .wrapper .btn:hover {
+            background: transparent;
+            color: #F1D889;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Login Link */
 
         .wrapper .register-link {
             font-size: 14.5px;
             text-align: center;
-            margin: 20px 0 15px;
+            margin: 22px 0 10px;
+            color: #D2C7A5;
         }
 
         .register-link p a {
-            color: #fff;
+            color: #F1D889;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .register-link p a:hover {
+            color: #FFFFFF;
             text-decoration: underline;
         }
+
+        /* Notifications */
 
         .notification {
             position: fixed;
@@ -106,20 +147,20 @@
             right: 20px;
             padding: 15px 25px;
             border-radius: 8px;
-            color: white;
-            font-weight: 500;
+            color: #FFFFFF;
+            font-weight: 600;
             transform: translateX(150%);
             animation: slideIn 0.5s forwards;
             z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
         .notification.success {
-            background: linear-gradient(45deg, #28a745, #20c997);
+            background: linear-gradient(45deg, #176B3A, #239B65);
         }
 
         .notification.error {
-            background: linear-gradient(45deg, #dc3545, #ff4757);
+            background: linear-gradient(45deg, #8B2020, #B83232);
         }
 
         @keyframes slideIn {
@@ -133,36 +174,136 @@
                 opacity: 0;
             }
         }
+
+        /* Mobile */
+
+        @media (max-width: 480px) {
+            .wrapper {
+                width: 90%;
+                padding: 28px 24px;
+            }
+
+            .wrapper h1 {
+                font-size: 32px;
+            }
+        }
     </style>
 </head>
+
 <body>
+
     <div class="wrapper">
+
         <h1>Register</h1>
-        <form id="registerForm">
+
+        <form id="registerForm" autocomplete="off">
+
+            <!-- Hidden fields to discourage browser autofill -->
+
+            <input
+                type="text"
+                name="username"
+                autocomplete="username"
+                tabindex="-1"
+                aria-hidden="true"
+                style="position:absolute; left:-9999px;"
+            >
+
+            <input
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                tabindex="-1"
+                aria-hidden="true"
+                style="position:absolute; left:-9999px;"
+            >
+
+            <!-- Full Name -->
+
             <div class="input-box">
-                <input type="text" id="name" placeholder="Full Name" required>
+                <input
+                    type="text"
+                    id="name"
+                    name="new_customer_fullname"
+                    placeholder="Full Name"
+                    autocomplete="off"
+                    required
+                >
             </div>
+
+            <!-- Email -->
+
             <div class="input-box">
-                <input type="email" id="email" placeholder="Email" required>
+                <input
+                    type="email"
+                    id="email"
+                    name="new_customer_email"
+                    placeholder="Email"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                >
             </div>
+
+            <!-- Phone -->
+
             <div class="input-box">
-                <input type="tel" id="phone" placeholder="Phone Number" required>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="new_customer_phone"
+                    placeholder="Phone Number"
+                    autocomplete="off"
+                    required
+                >
             </div>
+
+            <!-- Password -->
+
             <div class="input-box">
-                <input type="password" id="password" placeholder="Password" required>
+                <input
+                    type="password"
+                    id="password"
+                    name="new_customer_password"
+                    placeholder="Password"
+                    autocomplete="new-password"
+                    required
+                >
             </div>
+
+            <!-- Address -->
+
             <div class="input-box">
-                <input type="text" id="address" placeholder="Address" required>
+                <input
+                    type="text"
+                    id="address"
+                    name="new_customer_address"
+                    placeholder="Address"
+                    autocomplete="off"
+                    required
+                >
             </div>
+
             <button type="submit" class="btn">Register</button>
+
             <div class="register-link">
                 <p>Already have an account? <a href="login.html">Login</a></p>
             </div>
+
         </form>
+
     </div>
 
+
     <script>
+
+        // ======================================
+        // REGISTRATION FUNCTIONALITY
+        // ======================================
+
         document.getElementById('registerForm').addEventListener('submit', async function(event) {
+
             event.preventDefault();
 
             const formData = {
@@ -174,6 +315,7 @@
             };
 
             try {
+
                 const response = await fetch('http://localhost:3000/register', {
                     method: 'POST',
                     headers: {
@@ -185,32 +327,66 @@
                 const data = await response.json();
 
                 if (response.ok) {
+
                     showNotification('Registration successful!', 'success');
+
                     setTimeout(() => {
                         window.location.href = 'login.html';
                     }, 1500);
+
                 } else {
-                    showNotification(data.message || 'Registration failed', 'error');
+
+                    showNotification(
+                        data.message || 'Registration failed',
+                        'error'
+                    );
+
                 }
+
             } catch (error) {
+
                 console.error('Registration error:', error);
-                showNotification('Registration failed: ' + (error.message || 'Please try again'), 'error');
+
+                showNotification(
+                    'Registration failed: ' + (error.message || 'Please try again'),
+                    'error'
+                );
+
             }
         });
 
+
+        // ======================================
+        // NOTIFICATION FUNCTION
+        // ======================================
+
         function showNotification(message, type = 'success') {
+
+            const oldNotification = document.querySelector('.notification');
+
+            if (oldNotification) {
+                oldNotification.remove();
+            }
+
             const notification = document.createElement('div');
+
             notification.className = `notification ${type}`;
             notification.textContent = message;
+
             document.body.appendChild(notification);
 
             setTimeout(() => {
+
                 notification.style.animation = 'fadeOut 0.5s forwards';
+
                 setTimeout(() => {
                     notification.remove();
                 }, 500);
+
             }, 3000);
         }
+
     </script>
+
 </body>
-</html> 
+</html>

@@ -1,7 +1,9 @@
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Get cart items from localStorage instead of sessionStorage
         const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
         if (cartItems.length > 0) {
             displayOrderDetails(cartItems);
             updatePriceDetails(cartItems);
@@ -14,12 +16,13 @@
     function handlePaymentSuccess(response, cartItems) {
         try {
             const orderId = 'ORD' + Date.now() + Math.random().toString(36).substr(2, 5);
-            
+
             // Calculate totals for all cart items
             const subtotal = cartItems.reduce((total, item) => {
                 const price = parseFloat(item.price.replace(/[^\d.]/g, ''));
                 return total + (price * item.quantity);
             }, 0);
+
             const deliveryFee = 40;
             const total = subtotal + deliveryFee;
 
@@ -47,13 +50,15 @@
             orderHistory.push(order);
             localStorage.setItem('orderHistory', JSON.stringify(orderHistory));
 
-            console.log('Order saved:', order); // Debug log
+            console.log('Order saved:', order);
 
             // Clear cart instead of buy now item
             localStorage.removeItem('cartItems');
 
             // Show success message
-            alert(`Order placed successfully!\nOrder ID: ${orderId}\nTotal Amount: ₹${total}`);
+            alert(
+                `Order placed successfully!\nOrder ID: ${orderId}\nTotal Amount: ₹${total.toFixed(2)}`
+            );
 
             // Redirect to order confirmation
             setTimeout(() => {
@@ -78,7 +83,7 @@
                 </div>
             </div>
         `).join('');
-        
+
         document.getElementById('orderDetails').innerHTML = orderDetailsHtml;
     }
 
@@ -87,6 +92,7 @@
             const price = parseFloat(item.price.replace(/[^\d.]/g, ''));
             return total + (price * item.quantity);
         }, 0);
+
         const deliveryFee = 40;
         const total = subtotal + deliveryFee;
 
@@ -97,6 +103,7 @@
 
     function openRazorpay() {
         const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
         if (cartItems.length === 0) {
             console.error('Cart is empty');
             return;
@@ -106,28 +113,35 @@
             const price = parseFloat(item.price.replace(/[^\d.]/g, ''));
             return total + (price * item.quantity);
         }, 0);
-        const total = subtotal + 40; // Including delivery fee
+
+        const total = subtotal + 40;
 
         const options = {
             key: 'rzp_test_Q4yKwuiGEyv53i',
             amount: total * 100,
             currency: 'INR',
-            name: 'FoodieServes',
+
+            // Royal Bites branding
+            name: 'Royal Bites',
             description: `Cart Order (${cartItems.length} items)`,
+
             handler: function(response) {
                 handlePaymentSuccess(response, cartItems);
             },
+
             prefill: {
                 name: sessionStorage.getItem('userName'),
                 email: sessionStorage.getItem('userEmail'),
                 contact: sessionStorage.getItem('userPhone')
             },
+
+            // Royal Black & Gold payment theme
             theme: {
-                color: '#ff4757'
+                color: '#D4AF37'
             }
         };
 
         const rzp = new Razorpay(options);
         rzp.open();
     }
-</script> 
+</script>

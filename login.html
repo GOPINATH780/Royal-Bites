@@ -1,15 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - FoodieServes</title>
+
+    <title>Login - Royal Bites</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'DM Sans', sans-serif;
         }
 
         body {
@@ -24,19 +31,22 @@
 
         .wrapper {
             width: 420px;
-            background: transparent;
-            border: 2px solid rgba(255, 255, 255, .2);
+            background: rgba(0, 0, 0, 0.58);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             backdrop-filter: blur(20px);
-            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
-            color: #fff;
-            border-radius: 10px;
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            color: #F7F2E8;
+            border-radius: 14px;
             padding: 30px 40px;
         }
 
         .wrapper h1 {
+            font-family: 'Playfair Display', serif;
             font-size: 36px;
             text-align: center;
             margin-bottom: 20px;
+            color: #F1D889;
         }
 
         .wrapper .input-box {
@@ -49,18 +59,24 @@
         .input-box input {
             width: 100%;
             height: 100%;
-            background: transparent;
-            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             outline: none;
-            border: 2px solid rgba(255, 255, 255, .2);
             border-radius: 40px;
             font-size: 16px;
-            color: #fff;
+            color: #FFFFFF;
             padding: 20px 45px 20px 20px;
+            transition: 0.3s ease;
         }
 
         .input-box input::placeholder {
-            color: #fff;
+            color: #D2C7A5;
+        }
+
+        .input-box input:focus {
+            border-color: #D4AF37;
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.12);
         }
 
         .input-box i {
@@ -69,6 +85,7 @@
             top: 50%;
             transform: translateY(-50%);
             font-size: 20px;
+            color: #D4AF37;
         }
 
         .wrapper .remember-forgot {
@@ -76,178 +93,387 @@
             justify-content: space-between;
             font-size: 14.5px;
             margin: -15px 0 15px;
+            color: #D2C7A5;
         }
 
         .remember-forgot label input {
-            accent-color: #fff;
+            accent-color: #D4AF37;
             margin-right: 3px;
         }
 
         .remember-forgot a {
-            color: #fff;
+            color: #F1D889;
             text-decoration: none;
+            transition: 0.3s ease;
         }
 
         .remember-forgot a:hover {
+            color: #FFFFFF;
             text-decoration: underline;
         }
 
         .wrapper .btn {
             width: 100%;
-            height: 45px;
-            background: #fff;
-            border: none;
+            height: 48px;
+            background: linear-gradient(135deg, #D4AF37, #F1D889);
+            border: 1px solid #D4AF37;
             outline: none;
             border-radius: 40px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.18);
             cursor: pointer;
             font-size: 16px;
-            color: #333;
-            font-weight: 600;
+            color: #080808;
+            font-weight: 800;
             margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .wrapper .btn:hover {
+            background: transparent;
+            color: #F1D889;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(212, 175, 55, 0.2);
         }
 
         .wrapper .register-link {
             font-size: 14.5px;
             text-align: center;
             margin-top: 20px;
+            color: #D2C7A5;
         }
 
         .register-link p a {
-            color: #fff;
+            color: #F1D889;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .register-link p a:hover {
+            color: #FFFFFF;
             text-decoration: underline;
         }
 
+        /* Notifications */
+
         .notification {
             position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 15px 25px;
-            border-radius: 8px;
-            color: white;
-            font-weight: 500;
-            transform: translateX(150%);
-            animation: slideIn 0.5s forwards;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            top: 25px;
+            right: 25px;
+            min-width: 280px;
+            max-width: 400px;
+            padding: 18px 25px;
+            border-radius: 10px;
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            background: #171717;
+            border: 1px solid #D4AF37;
+            opacity: 0;
+            transform: translateY(-15px);
+            animation: notificationShow 0.4s ease forwards;
+            z-index: 9999;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
         }
 
         .notification.success {
-            background: linear-gradient(45deg, #28a745, #20c997);
+            background: #123D28;
+            border: 1px solid #35C47A;
+            color: #FFFFFF;
         }
 
         .notification.error {
-            background: linear-gradient(45deg, #dc3545, #ff4757);
+            background: #481B1B;
+            border: 1px solid #E05252;
+            color: #FFFFFF;
         }
 
-        @keyframes slideIn {
+        @keyframes notificationShow {
             to {
-                transform: translateX(0);
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        @keyframes fadeOut {
-            to {
-                opacity: 0;
-            }
-        }
+        /* Forgot Password Modal */
 
         .modal {
             display: none;
             position: fixed;
-            z-index: 1;
+            z-index: 1001;
             left: 0;
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0,0,0,0.4);
+            background-color: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(5px);
         }
 
         .modal-content {
-            background-color: #fefefe;
+            background: #171717;
+            color: #F7F2E8;
             margin: 15% auto;
-            padding: 20px;
-            border: 1px solid #888;
+            padding: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
             width: 80%;
             max-width: 400px;
-            border-radius: 8px;
+            border-radius: 12px;
             text-align: center;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #F1D889;
+            margin-bottom: 12px;
+        }
+
+        .modal-content p {
+            color: #C0B8A5;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
         .close {
-            color: #aaa;
+            color: #D4AF37;
             float: right;
             font-size: 28px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.3s ease;
         }
 
         .close:hover {
-            color: black;
+            color: #FFFFFF;
         }
 
         .modal-content input {
             width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
+            padding: 12px;
+            margin: 15px 0;
+            background: #080808;
+            color: #FFFFFF;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .modal-content input::placeholder {
+            color: #BDB7A8;
+        }
+
+        .modal-content input:focus {
+            border-color: #D4AF37;
         }
 
         .modal-content button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
+            background: linear-gradient(135deg, #D4AF37, #F1D889);
+            color: #080808;
+            padding: 12px 22px;
+            border: 1px solid #D4AF37;
+            border-radius: 25px;
             cursor: pointer;
             margin-top: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s ease;
         }
 
         .modal-content button:hover {
-            background-color: #45a049;
+            background: transparent;
+            color: #F1D889;
+        }
+
+        @media (max-width: 480px) {
+            .wrapper {
+                width: 90%;
+                padding: 28px 24px;
+            }
+
+            .wrapper h1 {
+                font-size: 32px;
+            }
+
+            .modal-content {
+                width: 90%;
+                margin: 35% auto;
+            }
+
+            .remember-forgot {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .notification {
+                left: 15px;
+                right: 15px;
+                min-width: auto;
+                max-width: none;
+            }
         }
     </style>
 </head>
+
 <body>
+
     <div class="wrapper">
+
         <h1>Login</h1>
-        <form id="loginForm">
+
+        <form id="loginForm" autocomplete="off">
+
+            <!-- Hidden fields to discourage browser autofill -->
+            <input
+                type="text"
+                name="username"
+                autocomplete="username"
+                tabindex="-1"
+                aria-hidden="true"
+                style="position:absolute; left:-9999px;"
+            >
+
+            <input
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                tabindex="-1"
+                aria-hidden="true"
+                style="position:absolute; left:-9999px;"
+            >
+
             <div class="input-box">
-                <input type="email" id="email" placeholder="Email" required>
+                <input
+                    type="email"
+                    id="email"
+                    name="royal_bites_customer_email"
+                    placeholder="Email"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                >
             </div>
+
             <div class="input-box">
-                <input type="password" id="password" placeholder="Password" required>
+                <input
+                    type="password"
+                    id="password"
+                    name="royal_bites_customer_password"
+                    placeholder="Password"
+                    autocomplete="new-password"
+                    required
+                >
             </div>
+
             <div class="remember-forgot">
-                <label><input type="checkbox"> Remember me</label>
-                <a href="#" onclick="showForgotPasswordModal()" style="color: #4CAF50; text-decoration: none;">Forgot Password?</a>
+                <label>
+                    <input type="checkbox"> Remember me
+                </label>
+
+                <a href="#" onclick="showForgotPasswordModal(); return false;">
+                    Forgot Password?
+                </a>
             </div>
+
             <button type="submit" class="btn">Login</button>
+
             <div class="register-link">
                 <p>Don't have an account? <a href="register.html">Register</a></p>
             </div>
+
         </form>
+
     </div>
 
-    <div id="forgotPasswordModal" class="modal" style="display: none;">
+
+    <!-- Forgot Password Modal -->
+
+    <div id="forgotPasswordModal" class="modal">
+
         <div class="modal-content">
-            <span class="close" onclick="closeForgotPasswordModal()">&times;</span>
-            <h2>Reset Password</h2>
-            <p>Enter your email address to receive a password reset link.</p>
-            <input type="email" id="resetEmail" placeholder="Enter your email" required>
-            <button onclick="sendResetLink()">Send Reset Link</button>
+
+            <span class="close" onclick="closeForgotPasswordModal()">
+                &times;
+            </span>
+
+            <!-- Forgot Password Form -->
+
+            <div id="forgotForm">
+
+                <h2>Reset Password</h2>
+
+                <p>Enter your email address to receive a password reset link.</p>
+
+                <input
+                    type="email"
+                    id="resetEmail"
+                    placeholder="Enter your email"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="button" onclick="sendResetLink()">
+                    Send Reset Link
+                </button>
+
+            </div>
+
+
+            <!-- Create New Password Form -->
+
+            <form
+                id="resetPasswordForm"
+                onsubmit="event.preventDefault(); updatePassword();"
+                style="display: none;"
+                autocomplete="off"
+            >
+
+                <h2>Create New Password</h2>
+
+                <p>Enter your new password below.</p>
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    name="reset_new_password"
+                    placeholder="New Password (minimum 8 characters)"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="reset_confirm_password"
+                    placeholder="Confirm New Password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit">
+                    Update Password
+                </button>
+
+            </form>
+
         </div>
+
     </div>
+
 
     <script>
+
+        // ======================================
+        // LOGIN FUNCTIONALITY
+        // ======================================
+
         document.getElementById('loginForm').addEventListener('submit', async function(event) {
+
             event.preventDefault();
 
             const formData = {
@@ -256,6 +482,7 @@
             };
 
             try {
+
                 const response = await fetch('http://localhost:3000/login', {
                     method: 'POST',
                     headers: {
@@ -266,51 +493,124 @@
 
                 const data = await response.json();
 
-                if (data.success) {
-                    sessionStorage.setItem('userEmail', data.user.email);
-                    sessionStorage.setItem('userName', data.user.name);
-                    sessionStorage.setItem('userPhone', data.user.phone);
-                    sessionStorage.setItem('userAddress', data.user.address);
-                    
+                if (response.ok && data.success && data.token && data.user) {
+
+                    sessionStorage.setItem('authToken', data.token);
+                    localStorage.setItem('authToken', data.token);
+
+                    const user = {
+                        email: data.user.email,
+                        name: data.user.name,
+                        phone: data.user.phone || '',
+                        address: data.user.address || ''
+                    };
+
+                    sessionStorage.setItem('userEmail', user.email);
+                    sessionStorage.setItem('userName', user.name);
+                    sessionStorage.setItem('userPhone', user.phone);
+                    sessionStorage.setItem('userAddress', user.address);
+
+                    localStorage.setItem('userEmail', user.email);
+                    localStorage.setItem('userName', user.name);
+                    localStorage.setItem('userPhone', user.phone);
+                    localStorage.setItem('userAddress', user.address);
+
                     showNotification('Login successful!', 'success');
+
                     setTimeout(() => {
                         window.location.href = 'finalp.html';
                     }, 1500);
+
                 } else {
-                    showNotification(data.message || 'Login failed', 'error');
+
+                    showNotification(
+                        data.message || 'Login failed. Authentication token missing.',
+                        'error'
+                    );
+
                 }
+
             } catch (error) {
+
                 console.error('Login error:', error);
-                showNotification('Login failed: ' + (error.message || 'Please try again'), 'error');
+                showNotification('Login failed. Please try again.', 'error');
+
             }
+
         });
 
+
+        // ======================================
+        // NOTIFICATION FUNCTION
+        // ======================================
+
         function showNotification(message, type = 'success') {
+
+            const oldNotification = document.querySelector('.notification');
+
+            if (oldNotification) {
+                oldNotification.remove();
+            }
+
             const notification = document.createElement('div');
+
             notification.className = `notification ${type}`;
             notification.textContent = message;
+
             document.body.appendChild(notification);
 
             setTimeout(() => {
-                notification.style.animation = 'fadeOut 0.5s forwards';
+
+                notification.style.transition = 'opacity 0.5s ease';
+                notification.style.opacity = '0';
+
                 setTimeout(() => {
                     notification.remove();
                 }, 500);
-            }, 3000);
+
+            }, 5000);
+
         }
+
+
+        // ======================================
+        // FORGOT PASSWORD MODAL
+        // ======================================
 
         function showForgotPasswordModal() {
+
             document.getElementById('forgotPasswordModal').style.display = 'block';
+
+            document.getElementById('forgotForm').style.display = 'block';
+            document.getElementById('resetPasswordForm').style.display = 'none';
+
         }
+
 
         function closeForgotPasswordModal() {
+
             document.getElementById('forgotPasswordModal').style.display = 'none';
+
         }
 
+
+        // ======================================
+        // SEND PASSWORD RESET LINK
+        // ======================================
+
         async function sendResetLink() {
-            const email = document.getElementById('resetEmail').value;
-            
+
+            const email = document.getElementById('resetEmail').value.trim();
+
+            if (!email) {
+
+                showNotification('Please enter your email address.', 'error');
+                return;
+
+            }
+
             try {
+
                 const response = await fetch('http://localhost:3000/api/reset-password', {
                     method: 'POST',
                     headers: {
@@ -320,25 +620,177 @@
                 });
 
                 const data = await response.json();
-                
-                if (data.success) {
+
+                if (response.ok && data.success) {
+
                     showNotification('Password reset link sent to your email!', 'success');
+
                     closeForgotPasswordModal();
+
                 } else {
-                    showNotification(data.message || 'Failed to send reset link', 'error');
+
+                    showNotification(
+                        data.message || 'Failed to send reset link',
+                        'error'
+                    );
+
                 }
+
             } catch (error) {
+
+                console.error('Password reset error:', error);
+
                 showNotification('Error sending reset link', 'error');
+
             }
+
         }
 
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            const modal = document.getElementById('forgotPasswordModal');
-            if (event.target == modal) {
-                modal.style.display = "none";
+
+        // ======================================
+        // UPDATE PASSWORD FROM RESET LINK
+        // ======================================
+
+        async function updatePassword() {
+
+            const newPassword =
+                document.getElementById('newPassword').value;
+
+            const confirmPassword =
+                document.getElementById('confirmPassword').value;
+
+            const token =
+                new URLSearchParams(window.location.search).get('token');
+
+            if (!token) {
+
+                showNotification('Invalid password reset link.', 'error');
+                return;
+
             }
+
+            if (newPassword.length < 8) {
+
+                showNotification(
+                    'Password must contain at least 8 characters.',
+                    'error'
+                );
+
+                return;
+
+            }
+
+            if (newPassword !== confirmPassword) {
+
+                showNotification('Passwords do not match.', 'error');
+                return;
+
+            }
+
+            try {
+
+                const response = await fetch(
+                    'http://localhost:3000/api/update-password',
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            token: token,
+                            newPassword: newPassword
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+
+                    showNotification(
+                        'Password updated successfully! You can now log in.',
+                        'success'
+                    );
+
+                    history.replaceState(
+                        {},
+                        document.title,
+                        window.location.pathname
+                    );
+
+                    document.getElementById('resetPasswordForm').reset();
+
+                    setTimeout(() => {
+
+                        closeForgotPasswordModal();
+
+                        document.getElementById('resetPasswordForm').style.display = 'none';
+                        document.getElementById('forgotForm').style.display = 'block';
+
+                    }, 1500);
+
+                } else {
+
+                    showNotification(
+                        data.message || 'Password update failed.',
+                        'error'
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error('Update password error:', error);
+
+                showNotification(
+                    'Unable to update password. Please try again.',
+                    'error'
+                );
+
+            }
+
         }
+
+
+        // ======================================
+        // CHECK IF USER OPENED A RESET LINK
+        // ======================================
+
+        window.addEventListener('DOMContentLoaded', () => {
+
+            const token =
+                new URLSearchParams(window.location.search).get('token');
+
+            if (token) {
+
+                document.getElementById('forgotPasswordModal').style.display = 'block';
+
+                document.getElementById('forgotForm').style.display = 'none';
+
+                document.getElementById('resetPasswordForm').style.display = 'block';
+
+            }
+
+        });
+
+
+        // ======================================
+        // CLOSE MODAL WHEN CLICKING OUTSIDE
+        // ======================================
+
+        window.onclick = function(event) {
+
+            const modal = document.getElementById('forgotPasswordModal');
+
+            if (event.target === modal) {
+
+                modal.style.display = 'none';
+
+            }
+
+        };
+
     </script>
+
 </body>
-</html> 
+</html>

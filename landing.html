@@ -1,196 +1,223 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to FoodieServes</title>
+
+    <title>Welcome to Royal Bites</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/your-kit-code.js" crossorigin="anonymous"></script>
+
     <style>
+        :root {
+            --black: #080808;
+            --black-soft: #111111;
+            --black-card: #171717;
+
+            --gold: #D4AF37;
+            --gold-light: #F1D889;
+            --gold-dark: #A98524;
+
+            --cream: #F7F2E8;
+            --white: #FFFFFF;
+            --muted: #BDB7A8;
+
+            --border: rgba(212, 175, 55, 0.22);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
+            font-family: 'DM Sans', sans-serif;
         }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--cream);
+        }
+
+        /* ================= NAVBAR ================= */
 
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 50px;
-            background-color: white;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+            padding: 18px 7%;
+            background: rgba(8, 8, 8, 0.94);
+
+            border-bottom: 1px solid var(--border);
+
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
+
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
+
+            backdrop-filter: blur(15px);
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #ff4757;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--gold);
         }
 
         .nav-buttons {
             display: flex;
-            gap: 20px;
+            gap: 15px;
         }
 
         .nav-btn {
-            padding: 10px 20px;
-            border-radius: 25px;
+            padding: 11px 25px;
+            border-radius: 30px;
             cursor: pointer;
-            font-weight: 500;
+
+            font-size: 15px;
+            font-weight: 700;
+
             transition: all 0.3s ease;
         }
 
         .login-btn {
-            background: none;
-            border: 2px solid #ff4757;
-            color: #ff4757;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
         }
 
         .signup-btn {
-            background: #ff4757;
-            border: none;
-            color: white;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border: 1px solid var(--gold);
+            color: var(--black);
         }
 
         .nav-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 2px 8px rgba(255,71,87,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px rgba(212, 175, 55, 0.2);
         }
 
+        .login-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .signup-btn:hover {
+            background: transparent;
+            color: var(--gold-light);
+        }
+
+        /* ================= HERO ================= */
+
         .hero-section {
-            height: 100vh;
+            min-height: 100vh;
+
             display: flex;
             align-items: center;
-            padding: 0 50px;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-                        url('images/Landing.jpg');
+
+            padding: 120px 7% 70px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0, 0, 0, 0.88),
+                    rgba(0, 0, 0, 0.60),
+                    rgba(0, 0, 0, 0.25)
+                ),
+                url('images/landing.jpg');
+
             background-size: cover;
             background-position: center;
-            color: white;
+
+            color: var(--cream);
         }
 
         .hero-content {
-            max-width: 600px;
+            max-width: 680px;
         }
 
         .hero-title {
-            font-size: 48px;
-            color: white;
-            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.2;
+
+            color: var(--cream);
+            margin-bottom: 25px;
+        }
+
+        .hero-title span {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
         }
 
         .hero-subtitle {
-            font-size: 20px;
-            color: white;
-            margin-bottom: 30px;
-            line-height: 1.6;
+            font-size: 18px;
+            color: #E0D9C8;
+            margin-bottom: 35px;
+            line-height: 1.8;
+            max-width: 590px;
         }
 
         .cta-btn {
-            padding: 15px 30px;
-            font-size: 18px;
-            border-radius: 30px;
-            background: #ff4757;
-            color: white;
-            border: none;
+            padding: 16px 35px;
+            font-size: 17px;
+            font-weight: 800;
+
+            border-radius: 35px;
+
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--black);
+
+            border: 1px solid var(--gold);
             cursor: pointer;
+
             transition: all 0.3s ease;
         }
 
         .cta-btn:hover {
-            background: #ff6b81;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255,71,87,0.3);
-        }
-        .cta-btn a{
-            text-decoration: none;
+            background: transparent;
+            color: var(--gold-light);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
         }
 
-        .features {
-            padding: 80px 50px;
-            background: #f8f9fa;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            padding: 30px;
-            background: white;
-            border-radius: 10px;
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .feature-icon {
-            font-size: 40px;
-            color: #ff4757;
-            margin-bottom: 20px;
-        }
-
-        .feature-title {
-            font-size: 20px;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .feature-description {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        footer {
-            background: #333;
-            color: white;
-            padding: 40px 50px;
-            text-align: center;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .social-links {
-            margin-top: 20px;
-        }
-
-        .social-links a {
-            color: white;
-            margin: 0 10px;
-            font-size: 20px;
-            text-decoration: none;
-        }
-
-        /* Featured Foods Section */
-        .featured-foods {
-            padding: 80px 50px;
-            background: white;
-        }
+        /* ================= COMMON SECTIONS ================= */
 
         .section-title {
             text-align: center;
-            font-size: 36px;
-            color: #333;
-            margin-bottom: 40px;
+
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 38px);
+
+            color: var(--gold-light);
+            margin-bottom: 45px;
+        }
+
+        /* ================= FEATURED FOODS ================= */
+
+        .featured-foods {
+            padding: 90px 7%;
+            background: var(--black);
         }
 
         .food-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
             gap: 30px;
             max-width: 1200px;
             margin: 0 auto;
@@ -200,18 +227,31 @@
             position: relative;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
+
+            border: 1px solid var(--border);
+
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+
+            transition: all 0.35s ease;
         }
 
         .food-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-9px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.12);
         }
 
         .food-card img {
             width: 100%;
-            height: 250px;
+            height: 270px;
             object-fit: cover;
+            display: block;
+
+            transition: transform 0.5s ease;
+        }
+
+        .food-card:hover img {
+            transform: scale(1.06);
         }
 
         .food-info {
@@ -219,30 +259,94 @@
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 20px;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            color: white;
+
+            padding: 25px 20px 20px;
+
+            background: linear-gradient(
+                transparent,
+                rgba(0, 0, 0, 0.95)
+            );
+
+            color: var(--white);
         }
 
         .food-info h3 {
-            font-size: 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: var(--gold-light);
             margin-bottom: 8px;
         }
 
         .food-info p {
-            font-size: 16px;
-            opacity: 0.9;
+            font-size: 15px;
+            color: #E0D9C8;
+            line-height: 1.5;
         }
 
-        /* Add a categories section */
+        /* ================= FEATURES ================= */
+
+        .features {
+            padding: 85px 7%;
+            background: var(--black-soft);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 35px 25px;
+
+            background: var(--black-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            text-align: center;
+
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--gold);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.09);
+        }
+
+        .feature-icon {
+            font-size: 42px;
+            margin-bottom: 22px;
+            color: var(--gold);
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ================= CATEGORIES ================= */
+
         .categories {
-            padding: 60px 50px;
-            background: #f8f9fa;
+            padding: 85px 7%;
+            background: var(--black);
         }
 
         .category-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
             gap: 20px;
             max-width: 1200px;
             margin: 0 auto;
@@ -250,22 +354,37 @@
 
         .category-item {
             text-align: center;
-            padding: 20px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px 20px;
+
+            background: var(--black-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            transition: all 0.3s ease;
+        }
+
+        .category-item:hover {
+            transform: translateY(-6px);
+            background: #201D15;
+            border-color: var(--gold);
         }
 
         .category-icon {
-            font-size: 32px;
-            margin-bottom: 10px;
-            color: #ff4757;
+            font-size: 36px;
+            margin-bottom: 15px;
         }
 
-        /* Add this section after the featured foods */
+        .category-item h3 {
+            color: var(--cream);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* ================= TESTIMONIALS ================= */
+
         .testimonials {
-            padding: 80px 50px;
-            background: white;
+            padding: 85px 7%;
+            background: var(--black-soft);
             overflow: hidden;
         }
 
@@ -273,6 +392,11 @@
             max-width: 800px;
             margin: 0 auto;
             position: relative;
+            overflow: hidden;
+
+            background: var(--black-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
         }
 
         .testimonial-container {
@@ -282,9 +406,11 @@
 
         .testimonial-slide {
             min-width: 100%;
-            padding: 30px;
+            padding: 40px 30px;
+
             text-align: center;
-            opacity: 0;
+            opacity: 0.35;
+
             transition: opacity 0.5s ease;
         }
 
@@ -293,277 +419,629 @@
         }
 
         .testimonial-image {
-            width: 80px;
-            height: 80px;
+            width: 85px;
+            height: 85px;
+
             border-radius: 50%;
-            margin: 0 auto 20px;
+            margin: 0 auto 22px;
+
             object-fit: cover;
+
+            border: 2px solid var(--gold);
         }
 
         .testimonial-text {
             font-style: italic;
-            color: #666;
-            margin-bottom: 20px;
-            font-size: 18px;
-            line-height: 1.6;
+            color: #D6CEBB;
+
+            margin-bottom: 22px;
+            font-size: 17px;
+            line-height: 1.8;
         }
 
         .testimonial-author {
-            font-weight: bold;
-            color: #333;
+            font-weight: 800;
+            color: var(--gold-light);
             font-size: 16px;
         }
 
         .slider-dots {
             display: flex;
             justify-content: center;
-            margin-top: 20px;
+
+            margin: 0 0 25px;
             gap: 10px;
         }
 
         .dot {
             width: 10px;
             height: 10px;
+
             border-radius: 50%;
-            background: #ddd;
+            background: #555;
+
             cursor: pointer;
-            transition: background-color 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         .dot.active {
-            background: #ff4757;
+            background: var(--gold);
+            transform: scale(1.25);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #050505;
+            color: var(--muted);
+
+            padding: 45px 7%;
+            text-align: center;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer-content p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            margin-top: 22px;
+        }
+
+        .social-links a {
+            color: var(--gold-light);
+            margin: 0 12px;
+            font-size: 21px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--white);
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-buttons {
+                gap: 8px;
+            }
+
+            .nav-btn {
+                padding: 9px 16px;
+                font-size: 13px;
+            }
+
+            .hero-section {
+                padding: 120px 6% 70px;
+                background-position: center;
+            }
+
+            .hero-title {
+                font-size: 39px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .featured-foods,
+            .features,
+            .categories,
+            .testimonials {
+                padding: 65px 6%;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .navbar {
+                padding: 14px 4%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .hero-title {
+                font-size: 33px;
+            }
+
+            .hero-subtitle {
+                font-size: 15px;
+            }
+
+            .cta-btn {
+                padding: 14px 25px;
+                font-size: 15px;
+            }
+
+            .testimonial-slide {
+                padding: 30px 20px;
+            }
+
+            .testimonial-text {
+                font-size: 15px;
+            }
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
         }
 
         @keyframes fadeOut {
-            from { opacity: 1; }
-            to { opacity: 0; }
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
         }
+
     </style>
 </head>
+
 <body>
+
+    <!-- Navbar -->
+
     <nav class="navbar">
-        <div class="logo">FoodieServes</div>
+
+        <div class="logo">♛ ROYAL BITES</div>
+
         <div class="nav-buttons">
-            <button class="nav-btn login-btn" onclick="location.href='login.html'">Login</button>
-            <button class="nav-btn signup-btn" onclick="location.href='register.html'">Sign Up</button>
+            <button class="nav-btn login-btn"
+                onclick="location.href='login.html'">
+                Login
+            </button>
+
+            <button class="nav-btn signup-btn"
+                onclick="location.href='register.html'">
+                Sign Up
+            </button>
         </div>
+
     </nav>
 
+
+    <!-- Hero Section -->
+
     <section class="hero-section">
+
         <div class="hero-content">
-            <h1 class="hero-title">Delicious Food Delivered to Your Doorstep</h1>
-            <p class="hero-subtitle">Experience the best local restaurants and food items with our fast and reliable delivery service. Order now and satisfy your cravings!</p>
-            <button class="cta-btn" onclick="sign()">Get started</button>
+
+            <h1 class="hero-title">
+                Discover the Taste of <span>Luxury</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Experience exceptional flavours, delicious meals,
+                and premium food delivered straight to your doorstep.
+                Your next favourite meal is just a click away.
+            </p>
+
+            <button class="cta-btn" onclick="sign()">
+                Get Started 
+            </button>
+
         </div>
+
     </section>
 
+
+    <!-- Featured Foods -->
+
     <section class="featured-foods">
-        <h2 class="section-title">Popular Dishes</h2>
+
+        <h2 class="section-title">Our Popular Dishes</h2>
+
         <div class="food-grid">
+
             <div class="food-card">
                 <img src="images/burger.jpg" alt="Delicious Burger">
+
                 <div class="food-info">
                     <h3>Gourmet Burgers</h3>
                     <p>Juicy patties with fresh ingredients</p>
                 </div>
             </div>
+
             <div class="food-card">
                 <img src="images/pizza.jpg" alt="Fresh Pizza">
+
                 <div class="food-info">
                     <h3>Italian Pizza</h3>
                     <p>Wood-fired with premium toppings</p>
                 </div>
             </div>
+
             <div class="food-card">
                 <img src="images/pasta.jpg" alt="Pasta Dish">
+
                 <div class="food-info">
                     <h3>Authentic Pasta</h3>
                     <p>Handmade pasta with rich sauces</p>
                 </div>
             </div>
+
         </div>
+
     </section>
+
+
+    <!-- Features -->
 
     <section class="features">
+
+        <h2 class="section-title">The Royal Experience</h2>
+
         <div class="features-grid">
+
             <div class="feature-card">
                 <div class="feature-icon">🍽️</div>
+
                 <h3 class="feature-title">Wide Selection</h3>
-                <p class="feature-description">Choose from hundreds of restaurants and thousands of menu items.</p>
+
+                <p class="feature-description">
+                    Choose from hundreds of restaurants
+                    and thousands of delicious menu items.
+                </p>
             </div>
+
             <div class="feature-card">
                 <div class="feature-icon">⚡</div>
+
                 <h3 class="feature-title">Fast Delivery</h3>
-                <p class="feature-description">Get your food delivered quickly with our efficient delivery network.</p>
+
+                <p class="feature-description">
+                    Get your food delivered quickly
+                    with our efficient delivery network.
+                </p>
             </div>
+
             <div class="feature-card">
                 <div class="feature-icon">💳</div>
+
                 <h3 class="feature-title">Easy Payment</h3>
-                <p class="feature-description">Multiple payment options for your convenience and security.</p>
+
+                <p class="feature-description">
+                    Enjoy convenient payment options
+                    for a smooth ordering experience.
+                </p>
             </div>
+
             <div class="feature-card">
                 <div class="feature-icon">⭐</div>
+
                 <h3 class="feature-title">Best Quality</h3>
-                <p class="feature-description">We partner with only the best restaurants to ensure quality.</p>
+
+                <p class="feature-description">
+                    We partner with quality restaurants
+                    to bring delicious meals to your table.
+                </p>
             </div>
+
         </div>
+
     </section>
 
+
+    <!-- Categories -->
+
     <section class="categories">
-        <h2 class="section-title">Food Categories</h2>
+
+        <h2 class="section-title">Explore Food Categories</h2>
+
         <div class="category-grid">
+
             <div class="category-item">
                 <div class="category-icon">🍔</div>
                 <h3>Fast Food</h3>
             </div>
+
             <div class="category-item">
                 <div class="category-icon">🍕</div>
                 <h3>Italian</h3>
             </div>
+
             <div class="category-item">
                 <div class="category-icon">🍜</div>
                 <h3>Asian</h3>
             </div>
+
             <div class="category-item">
                 <div class="category-icon">🥗</div>
                 <h3>Healthy</h3>
             </div>
+
             <div class="category-item">
                 <div class="category-icon">🍰</div>
                 <h3>Desserts</h3>
             </div>
+
         </div>
+
     </section>
+
+
+    <!-- Testimonials -->
 
     <section class="testimonials">
+
         <h2 class="section-title">What Our Customers Say</h2>
+
         <div class="testimonial-slider">
+
             <div class="testimonial-container">
+
                 <div class="testimonial-slide">
-                    <img src="images/customer1.jpg" alt="Customer" class="testimonial-image">
-                    <p class="testimonial-text">"Amazing food and quick delivery! The best food delivery service I've used."</p>
+                    <img src="images/customer1.jpg"
+                        alt="Customer"
+                        class="testimonial-image">
+
+                    <p class="testimonial-text">
+                        "Amazing food and quick delivery!
+                        The best food delivery service I've used."
+                    </p>
+
                     <p class="testimonial-author">- Sarah Johnson</p>
                 </div>
+
                 <div class="testimonial-slide">
-                    <img src="images/customer2.jpg" alt="Customer" class="testimonial-image">
-                    <p class="testimonial-text">"Great variety of restaurants and excellent customer service."</p>
+                    <img src="images/customer2.jpg"
+                        alt="Customer"
+                        class="testimonial-image">
+
+                    <p class="testimonial-text">
+                        "Great variety of restaurants
+                        and excellent customer service."
+                    </p>
+
                     <p class="testimonial-author">- Mike Thompson</p>
                 </div>
+
                 <div class="testimonial-slide">
-                    <img src="images/customer3.jpg" alt="Customer" class="testimonial-image">
-                    <p class="testimonial-text">"Fresh food, on-time delivery, and reasonable prices. Highly recommended!"</p>
+                    <img src="images/customer3.jpg"
+                        alt="Customer"
+                        class="testimonial-image">
+
+                    <p class="testimonial-text">
+                        "Fresh food, on-time delivery,
+                        and reasonable prices. Highly recommended!"
+                    </p>
+
                     <p class="testimonial-author">- Emily Davis</p>
                 </div>
+
             </div>
+
             <div class="slider-dots"></div>
+
         </div>
+
     </section>
 
+
+    <!-- Footer -->
+
     <footer>
+
         <div class="footer-content">
-            <p>© 2024 FoodieServes. All rights reserved.</p>
+
+            <div class="footer-brand">♛ ROYAL BITES</div>
+
+            <p>
+                © 2026 Royal Bites. All rights reserved.
+            </p>
+
             <div class="social-links">
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
             </div>
+
         </div>
+
     </footer>
 
-    <!-- Font Awesome for icons -->
-    <script src="https://kit.fontawesome.com/your-kit-code.js" crossorigin="anonymous"></script>
 
-    <!-- Add this JavaScript before the closing body tag -->
+    <!-- JavaScript -->
+
     <script>
+
         document.addEventListener('DOMContentLoaded', function() {
+
             const container = document.querySelector('.testimonial-container');
             const slides = document.querySelectorAll('.testimonial-slide');
             const dotsContainer = document.querySelector('.slider-dots');
+
             let currentSlide = 0;
+            let slideInterval;
 
             // Create dots
+
             slides.forEach((_, index) => {
+
                 const dot = document.createElement('div');
+
                 dot.classList.add('dot');
-                if (index === 0) dot.classList.add('active');
+
+                if (index === 0) {
+                    dot.classList.add('active');
+                }
+
                 dot.addEventListener('click', () => goToSlide(index));
+
                 dotsContainer.appendChild(dot);
+
             });
 
             // Show initial slide
-            slides[0].classList.add('active');
+
+            if (slides.length > 0) {
+                slides[0].classList.add('active');
+            }
 
             function updateSlides() {
-                // Update slides
-                slides.forEach(slide => slide.classList.remove('active'));
+
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+
                 slides[currentSlide].classList.add('active');
-                
-                // Update container position
-                container.style.transform = `translateX(-${currentSlide * 100}%)`;
-                
-                // Update dots
+
+                container.style.transform =
+                    `translateX(-${currentSlide * 100}%)`;
+
                 const dots = document.querySelectorAll('.dot');
-                dots.forEach(dot => dot.classList.remove('active'));
+
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+
                 dots[currentSlide].classList.add('active');
+
             }
 
             function goToSlide(index) {
+
                 currentSlide = index;
                 updateSlides();
+
             }
 
             function nextSlide() {
+
                 currentSlide = (currentSlide + 1) % slides.length;
                 updateSlides();
+
             }
 
-            // Auto slide every 2 seconds
-            let slideInterval = setInterval(nextSlide, 2000);
+            // Start automatic slider
+
+            if (slides.length > 1) {
+                slideInterval = setInterval(nextSlide, 2000);
+            }
 
             // Pause on hover
-            const sliderElement = document.querySelector('.testimonial-slider');
+
+            const sliderElement =
+                document.querySelector('.testimonial-slider');
+
             sliderElement.addEventListener('mouseenter', () => {
                 clearInterval(slideInterval);
             });
 
             sliderElement.addEventListener('mouseleave', () => {
-                slideInterval = setInterval(nextSlide, 2000);
+
+                if (slides.length > 1) {
+                    clearInterval(slideInterval);
+                    slideInterval = setInterval(nextSlide, 2000);
+                }
+
             });
 
-            // Handle touch events for mobile
+            // Touch events for mobile
+
             let touchStartX = 0;
             let touchEndX = 0;
 
             container.addEventListener('touchstart', (e) => {
+
                 touchStartX = e.touches[0].clientX;
                 clearInterval(slideInterval);
+
             });
 
             container.addEventListener('touchmove', (e) => {
+
                 touchEndX = e.touches[0].clientX;
+
             });
 
             container.addEventListener('touchend', () => {
+
                 const difference = touchStartX - touchEndX;
+
                 if (difference > 50) {
-                    // Swipe left
+
                     currentSlide = (currentSlide + 1) % slides.length;
+
                 } else if (difference < -50) {
-                    // Swipe right
-                    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+
+                    currentSlide =
+                        (currentSlide - 1 + slides.length) % slides.length;
+
                 }
-                updateSlides();
-                slideInterval = setInterval(nextSlide, 2000);
+
+                if (slides.length > 0) {
+                    updateSlides();
+                }
+
+                if (slides.length > 1) {
+                    clearInterval(slideInterval);
+                    slideInterval = setInterval(nextSlide, 2000);
+                }
+
             });
+
         });
+
+
+        // Get Started button
+
         function sign() {
             window.location.href = 'register.html';
         }
+
     </script>
+
 </body>
-</html> 
+</html>

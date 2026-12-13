@@ -1,73 +1,82 @@
+
 let cartItems = [];
 
+// AUTHENTICATION
+function getAuthToken() {
+    return localStorage.getItem('authToken') ||
+           sessionStorage.getItem('authToken');
+}
+
+function getUserDetail(key) {
+    return localStorage.getItem(key) ||
+           sessionStorage.getItem(key) || '';
+}
+
+// LOAD RAZORPAY
+function loadRazorpay() {
+    return new Promise((resolve, reject) => {
+        if (window.Razorpay) return resolve(true);
+
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.onload = () => resolve(true);
+        script.onerror = () => reject(new Error('Razorpay failed to load.'));
+        document.body.appendChild(script);
+    });
+}
+
+// ADD TO CART
 function addToCart(foodItem) {
     try {
-        // Get item details
         const name = foodItem.querySelector('h3').textContent;
         const price = foodItem.querySelector('.price').textContent;
         const image = foodItem.querySelector('img').src;
         const description = foodItem.querySelector('p').textContent;
 
-        // Create item object
         const item = {
-            name: name,
-            price: parseFloat(price.replace('₹', '')),
-            image: image,
-            description: description,
+            name,
+            price: parseFloat(price.replace('₹', '').replace(/,/g, '')),
+            image,
+            description,
             quantity: 1
         };
 
-        // Get existing cart
         let cart = JSON.parse(localStorage.getItem('cart')) || [];
-        
-        // Check if item exists
-        const existingItem = cart.find(cartItem => cartItem.name === item.name);
-        
-        if (existingItem) {
-            existingItem.quantity += 1;
-        } else {
-            cart.push(item);
-        }
+        const existingItem = cart.find(i => i.name === item.name);
 
-        // Save cart
+        if (existingItem) existingItem.quantity++;
+        else cart.push(item);
+
         localStorage.setItem('cart', JSON.stringify(cart));
-        
-        // Update cart count
         updateCartCount();
-        
-        // Show success message
         showNotification('Success!', `${name} added to cart`, 'success');
-        
+
     } catch (error) {
         console.error('Error adding to cart:', error);
         showNotification('Error', 'Failed to add item to cart', 'error');
     }
 }
 
+// DISPLAY CART
 function displayCartItems() {
-    const cartContainer = document.getElementById('cartItems');
-    if (!cartContainer) {
-        console.log('Cart container not found');
-        return;
-    }
+    const container = document.getElementById('cartItems');
+    if (!container) return;
 
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    console.log('Current cart:', cart);
-    
-    if (cart.length === 0) {
-        cartContainer.innerHTML = '<p style="text-align: center; padding: 20px;">Your cart is empty</p>';
+
+    if (!cart.length) {
+        container.innerHTML = '<p style="text-align:center;padding:20px;color:#D4AF37;">Your cart is empty</p>';
         updateSummary(0);
         return;
     }
 
-    let cartHTML = '';
+    let html = '';
     let subtotal = 0;
 
     cart.forEach((item, index) => {
-        const itemTotal = item.price * item.quantity;
-        subtotal += itemTotal;
+        subtotal += item.price * item.quantity;
 
-        cartHTML += `
+        html += `
             <div class="cart-item">
                 <img src="${item.image}" alt="${item.name}">
                 <div class="item-details">
@@ -76,23 +85,24 @@ function displayCartItems() {
                     <p class="price">₹${item.price}</p>
                 </div>
                 <div class="quantity-controls">
-                    <button onclick="changeQuantity(${index}, -1)" class="quantity-btn">-</button>
+                    <button onclick="changeQuantity(${index},-1)" class="quantity-btn">-</button>
                     <span>${item.quantity}</span>
-                    <button onclick="changeQuantity(${index}, 1)" class="quantity-btn">+</button>
+                    <button onclick="changeQuantity(${index},1)" class="quantity-btn">+</button>
                 </div>
                 <button onclick="removeFromCart(${index})" class="remove-btn">
                     <i class="fa fa-trash"></i> Remove
                 </button>
-            </div>
-        `;
+            </div>`;
     });
 
-    cartContainer.innerHTML = cartHTML;
+    container.innerHTML = html;
     updateSummary(subtotal);
 }
 
+// CHANGE QUANTITY
 function changeQuantity(index, change) {
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
     if (cart[index]) {
         cart[index].quantity = Math.max(1, cart[index].quantity + change);
         localStorage.setItem('cart', JSON.stringify(cart));
@@ -101,412 +111,368 @@ function changeQuantity(index, change) {
     }
 }
 
+// REMOVE FROM CART
 function removeFromCart(index) {
-    // Show confirmation dialog
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    const itemName = cart[index].name;
-    
-    showConfirmDialog(
-        'Remove Item',
-        `Are you sure you want to remove "${itemName}" from your cart?`,
+    if (!cart[index]) return;
+
+    const name = cart[index].name;
+
+    showConfirmDialog('Remove Item',
+        `Are you sure you want to remove "${name}" from your cart?`,
         () => {
-            // User clicked Yes
             cart.splice(index, 1);
             localStorage.setItem('cart', JSON.stringify(cart));
             displayCartItems();
             updateCartCount();
-            showNotification('Removed', `${itemName} has been removed from cart`, 'info');
+            showNotification('Removed', `${name} has been removed from cart`, 'info');
         }
     );
 }
 
+// UPDATE CART COUNT
 function updateCartCount() {
-    const cartCount = document.querySelector('.cart-count');
+    const element = document.querySelector('.cart-count');
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-    if (cartCount) {
-        cartCount.textContent = totalItems;
-    }
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+
+    if (element) element.textContent = count;
 }
 
+// UPDATE SUMMARY
 function updateSummary(subtotal) {
-    const deliveryFee = 40;
-    const total = subtotal + deliveryFee;
-
-    // Get all summary elements
-    const subtotalElement = document.getElementById('subtotal');
-    const deliveryFeeElement = document.getElementById('deliveryFee');
-    const totalElement = document.getElementById('total');
-
-    // Check if cart is empty
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    if (cart.length === 0) {
-        // Set all values to 0 when cart is empty
-        subtotalElement.textContent = '₹0.00';
-        deliveryFeeElement.textContent = '₹0.00';
-        totalElement.textContent = '₹0.00';
-        
-        // Disable checkout button
-        const checkoutBtn = document.querySelector('.checkout-btn');
-        if (checkoutBtn) {
-            checkoutBtn.disabled = true;
-            checkoutBtn.style.backgroundColor = '#ccc';
-            checkoutBtn.style.cursor = 'not-allowed';
+    const deliveryFee = 40;
+
+    const subtotalElement = document.getElementById('subtotal');
+    const deliveryElement = document.getElementById('deliveryFee');
+    const totalElement = document.getElementById('total');
+    const button = document.querySelector('.checkout-btn');
+
+    if (!cart.length) {
+        if (subtotalElement) subtotalElement.textContent = '₹0.00';
+        if (deliveryElement) deliveryElement.textContent = '₹0.00';
+        if (totalElement) totalElement.textContent = '₹0.00';
+        if (button) {
+            button.disabled = true;
+            button.style.cursor = 'not-allowed';
         }
     } else {
-        // Show actual values when cart has items
-        subtotalElement.textContent = `₹${subtotal.toFixed(2)}`;
-        deliveryFeeElement.textContent = `₹${deliveryFee.toFixed(2)}`;
-        totalElement.textContent = `₹${total.toFixed(2)}`;
-        
-        // Enable checkout button
-        const checkoutBtn = document.querySelector('.checkout-btn');
-        if (checkoutBtn) {
-            checkoutBtn.disabled = false;
-            checkoutBtn.style.backgroundColor = '#ff4757';
-            checkoutBtn.style.cursor = 'pointer';
+        if (subtotalElement) subtotalElement.textContent = `₹${subtotal.toFixed(2)}`;
+        if (deliveryElement) deliveryElement.textContent = `₹${deliveryFee.toFixed(2)}`;
+        if (totalElement) totalElement.textContent = `₹${(subtotal + deliveryFee).toFixed(2)}`;
+        if (button) {
+            button.disabled = false;
+            button.style.cursor = 'pointer';
         }
     }
 }
 
-function proceedToCheckout() {
+// PROCEED TO CHECKOUT
+async function proceedToCheckout() {
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    if (cart.length === 0) {
-        showNotification('Error', 'Your cart is empty!', 'error');
-        return;
+    const token = getAuthToken();
+    const button = document.querySelector('.checkout-btn');
+
+    if (!cart.length) {
+        return showNotification('Error', 'Your cart is empty!', 'error');
     }
 
-    // Calculate total amount
-    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-    const deliveryFee = 40;
-    const totalAmount = subtotal + deliveryFee;
+    if (!token) {
+        return showNotification('Error', 'Please login before checkout.', 'error');
+    }
 
-    // Create order details string
-    const orderDetails = cart.map(item => `${item.name} x${item.quantity}`).join(', ');
+    if (button) button.disabled = true;
 
-    // Razorpay configuration
-    const options = {
-        key: 'rzp_test_Q4yKwuiGEyv53i', // Replace with your Razorpay key
-        amount: totalAmount * 100, // Amount in paise
-        currency: 'INR',
-        name: 'FoodieServes',
-        description: `Order: ${orderDetails}`,
-        image: 'your-logo-url.png', // Replace with your logo URL
-        handler: function(response) {
-            // Payment successful
-            handlePaymentSuccess(response);
-        },
-        prefill: {
-            name: sessionStorage.getItem('userName') || '',
-            email: sessionStorage.getItem('userEmail') || '',
-            contact: sessionStorage.getItem('userPhone') || ''
-        },
-        theme: {
-            color: '#ff4757'
-        },
-        modal: {
-            ondismiss: function() {
-                showNotification('Info', 'Payment cancelled', 'info');
-            }
+    try {
+        await loadRazorpay();
+
+        const response = await fetch('http://localhost:3000/api/payment/create-order', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                items: cart.map(item => ({
+                    name: item.name,
+                    price: Number(item.price),
+                    image: item.image,
+                    description: item.description,
+                    quantity: Number(item.quantity)
+                }))
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success || !data.keyId ||
+            !data.razorpayOrderId || !data.amount || !data.currency ||
+            !data.orderId) {
+            throw new Error(data.message || 'Unable to create payment order.');
         }
-    };
 
-    // Initialize Razorpay
-    const rzp = new Razorpay(options);
-    rzp.open();
+        const orderDetails = cart.map(item =>
+            `${item.name} x${item.quantity}`
+        ).join(', ');
+
+        const options = {
+            key: data.keyId,
+            amount: data.amount,
+            currency: data.currency,
+            name: 'Royal Bites',
+            description: `Order: ${orderDetails}`,
+            order_id: data.razorpayOrderId,
+
+            handler: async function(paymentResponse) {
+                await handlePaymentSuccess(paymentResponse, data);
+            },
+
+            prefill: {
+                name: getUserDetail('userName'),
+                email: getUserDetail('userEmail'),
+                contact: getUserDetail('userPhone')
+            },
+
+            theme: { color: '#D4AF37' },
+
+            modal: {
+                ondismiss: function() {
+                    showNotification('Info', 'Payment cancelled', 'info');
+                    if (button) button.disabled = false;
+                }
+            }
+        };
+
+        const rzp = new window.Razorpay(options);
+
+        rzp.on('payment.failed', function(error) {
+            console.error('Razorpay payment failed:', error);
+            showNotification('Error', 'Payment failed. Please try again.', 'error');
+            if (button) button.disabled = false;
+        });
+
+        rzp.open();
+
+    } catch (error) {
+        console.error('Checkout error:', error);
+        showNotification('Error', error.message || 'Unable to start checkout.', 'error');
+        if (button) button.disabled = false;
+    }
 }
 
-function handlePaymentSuccess(response) {
+// VERIFY PAYMENT AND SAVE ORDER
+async function handlePaymentSuccess(response, createdOrder) {
     try {
-        // Get cart items before clearing
-        const cart = JSON.parse(localStorage.getItem('cart')) || [];
-        
-        // Generate unique order ID
-        const orderId = 'ORD' + Date.now() + Math.random().toString(36).substr(2, 5);
-        
-        // Calculate totals
-        const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-        const deliveryFee = 40;
-        const total = subtotal + deliveryFee;
+        const token = getAuthToken();
+        if (!token) throw new Error('Login session not found.');
 
-        // Create order object
+        const verificationResponse = await fetch('http://localhost:3000/api/payment/verify', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+            })
+        });
+
+        const result = await verificationResponse.json();
+
+        if (!verificationResponse.ok || !result.success) {
+            throw new Error(result.message || 'Payment verification failed.');
+        }
+
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const subtotal = cart.reduce(
+            (total, item) => total + Number(item.price) * Number(item.quantity), 0
+        );
+
         const order = {
-            orderId: orderId,
-            items: cart.map(item => ({
-                name: item.name,
-                price: item.price,
-                image: item.image,
-                description: item.description,
-                quantity: item.quantity
-            })),
+            orderId: createdOrder.orderId,
+            items: cart,
             paymentId: response.razorpay_payment_id,
             date: new Date().toISOString(),
             status: 'Processing',
-            subtotal: subtotal,
-            deliveryFee: deliveryFee,
-            total: total,
+            subtotal,
+            deliveryFee: 40,
+            total: subtotal + 40,
             paymentMethod: 'Razorpay'
         };
 
-        // Save to order history
-        let orderHistory = JSON.parse(localStorage.getItem('orderHistory')) || [];
-        orderHistory.push(order);
-        localStorage.setItem('orderHistory', JSON.stringify(orderHistory));
-
-        // Clear cart
+        sessionStorage.setItem('orderDetails', JSON.stringify(order));
         localStorage.removeItem('cart');
-        
-        // Show success message
-        showNotification('Success!', `Order placed successfully! Order ID: ${orderId}`, 'success');
-        
-        // Update cart display
+
+        showNotification('Success!', `Order placed successfully! Order ID: ${createdOrder.orderId}`, 'success');
+
         displayCartItems();
         updateCartCount();
 
-        // Redirect to order confirmation
         setTimeout(() => {
-            window.location.href = 'order-confirmation.html';
+            window.location.href = 'order-success.html';
         }, 2000);
 
     } catch (error) {
-        console.error('Error handling payment success:', error);
-        showNotification('Error', 'There was an error processing your order', 'error');
+        console.error('Payment verification error:', error);
+        showNotification('Error',
+            'Payment verification could not be completed. Please contact support before attempting another payment.',
+            'error');
     }
 }
 
-// Add this function to initialize the cart display
+// INITIALIZE CART
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('Page loaded, displaying cart items');
     displayCartItems();
     updateCartCount();
 });
 
-// Add these styles to your finalp.css
+// NOTIFICATION STYLES
 const style = document.createElement('style');
 style.textContent = `
-    .add-cart-notification {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background-color: white;
-        padding: 20px 30px;
-        border-radius: 10px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        z-index: 1000;
-        border: 2px solid red;
-        animation: fadeIn 0.3s ease;
-    }
-
-    .notification-content {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .notification-content i {
-        color: red;
-        font-size: 24px;
-    }
-
-    .notification-content p {
-        margin: 0;
-        color: #333;
-        font-size: 16px;
-    }
-
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translate(-50%, -40%); }
-        to { opacity: 1; transform: translate(-50%, -50%); }
-    }
-
-    .fade-out {
-        animation: fadeOut 0.3s ease forwards;
-    }
-
-    @keyframes fadeOut {
-        from { opacity: 1; transform: translate(-50%, -50%); }
-        to { opacity: 0; transform: translate(-50%, -60%); }
-    }
-`;
+.add-cart-notification {
+    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+    background:#111;color:#F7F2E8;padding:20px 30px;border-radius:10px;
+    box-shadow:0 4px 20px rgba(212,175,55,.2);z-index:1000;
+    border:2px solid #D4AF37;animation:fadeIn .3s ease;
+}
+.notification-content{display:flex;align-items:center;gap:10px}
+.notification-content i{color:#D4AF37;font-size:24px}
+.notification-content p{margin:0;color:#F7F2E8;font-size:16px}
+@keyframes fadeIn{
+    from{opacity:0;transform:translate(-50%,-40%)}
+    to{opacity:1;transform:translate(-50%,-50%)}
+}
+.fade-out{animation:fadeOut .3s ease forwards}
+@keyframes fadeOut{
+    from{opacity:1;transform:translate(-50%,-50%)}
+    to{opacity:0;transform:translate(-50%,-60%)}
+}`;
 document.head.appendChild(style);
 
-// Add these new functions for notifications and dialogs
+// NOTIFICATION POPUP
 function showNotification(title, message, type = 'success') {
-    // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification-toast ${type}`;
-    
-    // Set colors based on type
-    const colors = {
-        success: '#4CAF50',
-        error: '#f44336',
-        info: '#2196F3'
-    };
-    
+
     notification.innerHTML = `
         <div class="notification-content" style="
-            background: white;
-            padding: 20px 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            border: 2px solid ${colors[type]};
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            min-width: 300px;
-        ">
-            <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-times-circle' : 'fa-info-circle'}" 
-               style="color: ${colors[type]}; font-size: 24px;"></i>
-            <div style="flex: 1;">
-                <h4 style="margin: 0; color: ${colors[type]}; font-size: 18px;">${title}</h4>
-                <p style="margin: 5px 0 0 0; color: #666; font-size: 16px;">${message}</p>
+            background:#111;color:#F7F2E8;padding:20px 30px;
+            border-radius:10px;box-shadow:0 4px 20px rgba(212,175,55,.2);
+            border:2px solid #D4AF37;display:flex;align-items:center;
+            gap:15px;min-width:300px;">
+            <i class="fa ${
+                type === 'success' ? 'fa-check-circle' :
+                type === 'error' ? 'fa-times-circle' : 'fa-info-circle'
+            }" style="color:#D4AF37;font-size:24px;"></i>
+            <div style="flex:1">
+                <h4 style="margin:0;color:#D4AF37;font-size:18px">${title}</h4>
+                <p style="margin:5px 0 0;color:#F7F2E8;font-size:16px">${message}</p>
             </div>
-        </div>
-    `;
+        </div>`;
 
-    // Style the notification container to appear in center
     notification.style.cssText = `
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 10000;
-        animation: fadeIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
-    `;
+        position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+        z-index:10000;animation:fadeIn .3s ease,fadeOut .3s ease 2.7s forwards;`;
 
-    // Add animation styles
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes fadeIn {
-            from { 
-                opacity: 0;
-                transform: translate(-50%, -40%);
-            }
-            to { 
-                opacity: 1;
-                transform: translate(-50%, -50%);
-            }
+    const notificationStyle = document.createElement('style');
+    notificationStyle.textContent = `
+        @keyframes fadeIn{
+            from{opacity:0;transform:translate(-50%,-40%)}
+            to{opacity:1;transform:translate(-50%,-50%)}
         }
-        @keyframes fadeOut {
-            from { 
-                opacity: 1;
-                transform: translate(-50%, -50%);
-            }
-            to { 
-                opacity: 0;
-                transform: translate(-50%, -60%);
-            }
-        }
-    `;
-    document.head.appendChild(style);
+        @keyframes fadeOut{
+            from{opacity:1;transform:translate(-50%,-50%)}
+            to{opacity:0;transform:translate(-50%,-60%)}
+        }`;
+    document.head.appendChild(notificationStyle);
 
-    // Add backdrop
     const backdrop = document.createElement('div');
     backdrop.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        backdrop-filter: blur(3px);
-        z-index: 9999;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    `;
-    document.body.appendChild(backdrop);
-    
-    // Add notification after backdrop
-    document.body.appendChild(notification);
-    
-    // Fade in backdrop
-    setTimeout(() => {
-        backdrop.style.opacity = '1';
-    }, 0);
+        position:fixed;inset:0;background:rgba(0,0,0,.75);
+        backdrop-filter:blur(4px);z-index:9999;opacity:0;
+        transition:opacity .3s ease;`;
 
-    // Remove both elements after delay
+    document.body.appendChild(backdrop);
+    document.body.appendChild(notification);
+
+    setTimeout(() => backdrop.style.opacity = '1', 0);
+
     setTimeout(() => {
         backdrop.style.opacity = '0';
         setTimeout(() => {
             backdrop.remove();
             notification.remove();
+            notificationStyle.remove();
         }, 300);
     }, 3000);
 }
 
+// CONFIRMATION DIALOG
 function showConfirmDialog(title, message, onConfirm) {
-    // Create dialog backdrop with blur effect
     const backdrop = document.createElement('div');
+    backdrop.className = 'confirm-dialog-backdrop';
     backdrop.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        backdrop-filter: blur(3px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10000;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    `;
+        position:fixed;inset:0;background:rgba(0,0,0,.75);
+        backdrop-filter:blur(4px);display:flex;align-items:center;
+        justify-content:center;z-index:10000;opacity:0;
+        transition:opacity .3s ease;`;
 
-    // Create dialog content
     const dialog = document.createElement('div');
     dialog.style.cssText = `
-        background: white;
-        padding: 30px;
-        border-radius: 15px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-        max-width: 400px;
-        width: 90%;
-        text-align: center;
-        transform: scale(0.9);
-        transition: transform 0.3s ease;
-    `;
+        background:#111;color:#F7F2E8;padding:30px;
+        border:1px solid #D4AF37;border-radius:15px;
+        box-shadow:0 8px 30px rgba(212,175,55,.2);
+        max-width:400px;width:90%;text-align:center;
+        transform:scale(.9);transition:transform .3s ease;`;
 
     dialog.innerHTML = `
-        <h3 style="margin: 0 0 15px 0; color: #333; font-size: 24px;">${title}</h3>
-        <p style="margin: 0 0 25px 0; color: #666; font-size: 16px;">${message}</p>
-        <div style="display: flex; justify-content: center; gap: 15px;">
-            <button onclick="this.closest('.confirm-dialog-backdrop').remove()" 
-                    style="padding: 10px 25px; border: none; border-radius: 8px; background: #ccc; color: white; cursor: pointer; font-size: 16px; transition: background 0.3s ease;">
+        <h3 style="margin:0 0 15px;color:#D4AF37;font-size:24px">${title}</h3>
+        <p style="margin:0 0 25px;color:#F7F2E8;font-size:16px;line-height:1.6">${message}</p>
+        <div style="display:flex;justify-content:center;gap:15px">
+            <button onclick="this.closest('.confirm-dialog-backdrop').remove()"
+                style="padding:10px 25px;border:1px solid #D4AF37;border-radius:8px;
+                background:transparent;color:#D4AF37;cursor:pointer;font-size:16px;">
                 Cancel
             </button>
-            <button id="confirmBtn" 
-                    style="padding: 10px 25px; border: none; border-radius: 8px; background: #f44336; color: white; cursor: pointer; font-size: 16px; transition: background 0.3s ease;">
+            <button id="confirmBtn"
+                style="padding:10px 25px;border:1px solid #D4AF37;border-radius:8px;
+                background:linear-gradient(135deg,#D4AF37,#F1D889);
+                color:#080808;cursor:pointer;font-size:16px;font-weight:700;">
                 Remove
             </button>
-        </div>
-    `;
+        </div>`;
 
-    backdrop.className = 'confirm-dialog-backdrop';
     backdrop.appendChild(dialog);
     document.body.appendChild(backdrop);
 
-    // Animate in
     setTimeout(() => {
         backdrop.style.opacity = '1';
         dialog.style.transform = 'scale(1)';
     }, 0);
 
-    // Add hover effects to buttons
     const buttons = dialog.querySelectorAll('button');
+
     buttons.forEach(button => {
         button.onmouseover = () => {
-            button.style.background = button.id === 'confirmBtn' ? '#d32f2f' : '#999';
+            button.style.background = button.id === 'confirmBtn'
+                ? '#F1D889' : '#D4AF37';
+            button.style.color = '#080808';
         };
+
         button.onmouseout = () => {
-            button.style.background = button.id === 'confirmBtn' ? '#f44336' : '#ccc';
+            button.style.background = button.id === 'confirmBtn'
+                ? 'linear-gradient(135deg,#D4AF37,#F1D889)'
+                : 'transparent';
+            button.style.color = button.id === 'confirmBtn'
+                ? '#080808' : '#D4AF37';
         };
     });
 
-    // Add click handler for confirm button
     document.getElementById('confirmBtn').onclick = () => {
-        dialog.style.transform = 'scale(0.9)';
+        dialog.style.transform = 'scale(.9)';
         backdrop.style.opacity = '0';
         setTimeout(() => {
             backdrop.remove();

@@ -1,126 +1,240 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Profile - FoodieServes</title>
+
+    <title>User Profile - Royal Bites</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="cart.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --black: #080808;
+            --black-soft: #111111;
+            --black-card: #171717;
+            --gold: #D4AF37;
+            --gold-light: #F1D889;
+            --gold-dark: #A98524;
+            --cream: #F7F2E8;
+            --white: #FFFFFF;
+            --muted: #C0C0C0;
+            --border: rgba(212, 175, 55, 0.22);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'DM Sans', sans-serif;
         }
 
         body {
-            background: #f0f2f5;
+            background:url(images/profilebg.jpg);
+            color: var(--cream);
+            min-height: 100vh;
         }
+
+        /* Navbar */
+
+        .navbar {
+            background: rgba(17, 17, 17, 0.95);
+            padding: 18px 40px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            font-size: 26px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .cart-icon {
+            position: relative;
+            display: inline-block;
+            font-size: 19px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--black);
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+            min-width: 18px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        /* Profile Container */
 
         .profile-container {
             max-width: 1200px;
             margin: 50px auto;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            background: rgba(17, 17, 17, 0.75);
+            border: 1px solid var(--border);
             border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
         }
 
+        /* Profile Header */
+
         .profile-header {
-            background: white;
-            padding: 30px;
+            background: var(--black-card);
+            padding: 35px;
+            border: 1px solid var(--border);
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             display: flex;
             align-items: center;
             gap: 30px;
             margin-bottom: 30px;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .profile-header:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.08);
         }
 
+        /* Profile Initial */
+
         .profile-pic {
-            width: 120px;
-            height: 120px;
+            width: 100px;
+            height: 100px;
+            min-width: 100px;
             border-radius: 50%;
-            background: linear-gradient(45deg, #ff4757, #ff6b81);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: var(--gold-light);
+            font-family: 'DM Sans', sans-serif;
             font-size: 48px;
-            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
-        }
-        .profile-pic img{
-            height: 100%;
-            width: 100%;
-            border-radius: 50%;
+            font-weight: 600;
+            background: rgba(212, 175, 55, 0.12);
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+            text-transform: uppercase;
         }
 
         .profile-info {
             flex: 1;
-            padding: 20px;
+            padding: 15px;
+            min-width: 0;
         }
 
         .profile-info h1 {
-            color: #2d3436;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
             font-size: 32px;
-            margin-bottom: 15px;
-            font-weight: 600;
+            margin-bottom: 18px;
+            font-weight: 700;
         }
 
         .profile-info p {
-            color: #636e72;
+            color: var(--muted);
             font-size: 16px;
-            margin: 8px 0;
+            margin: 12px 0;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            overflow-wrap: anywhere;
         }
 
         .profile-info p i {
-            color: #ff4757;
+            color: var(--gold);
             width: 20px;
+            flex-shrink: 0;
         }
 
+        /* Order History */
+
         .order-history {
-            background: white;
+            background: var(--black-card);
             padding: 30px;
+            border: 1px solid var(--border);
             border-radius: 15px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .order-history h2 {
-            color: #333;
-            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            font-size: 26px;
+            margin-bottom: 25px;
         }
 
         .order-card {
-            border: 1px solid #eee;
-            border-radius: 10px;
-            padding: 20px;
+            background: #101010;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
             margin-bottom: 20px;
+            transition: 0.3s ease;
+        }
+
+        .order-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .order-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
         }
 
         .order-header {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
             padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--border);
         }
 
         .order-id {
-            color: #ff4757;
-            font-weight: bold;
+            color: var(--gold-light);
+            font-weight: 800;
         }
 
         .order-date {
-            color: #666;
+            color: var(--muted);
+            font-size: 14px;
         }
 
         .order-items {
@@ -130,115 +244,94 @@
         .order-item {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
-            color: #333;
+            gap: 15px;
+            margin-bottom: 12px;
+            color: var(--cream);
+            font-size: 15px;
+        }
+
+        .order-item span:last-child {
+            color: var(--gold-light);
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .order-total {
             display: flex;
             justify-content: space-between;
-            padding-top: 15px;
-            border-top: 1px solid #eee;
-            font-weight: bold;
-            color: #333;
+            gap: 15px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-weight: 800;
+            color: var(--gold-light);
+            font-size: 17px;
         }
 
+        /* Order Status */
+
         .status-badge {
-            padding: 5px 15px;
+            padding: 6px 15px;
             border-radius: 20px;
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .status-delivered {
-            background: #e3f9e5;
-            color: #1b806a;
+            background: rgba(35, 155, 101, 0.15);
+            color: #65D69A;
+            border: 1px solid rgba(101, 214, 154, 0.25);
         }
 
         .status-processing {
-            background: #fff4e5;
-            color: #b75d00;
+            background: rgba(212, 175, 55, 0.13);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.25);
         }
 
-        .navbar {
-            background: white;
-            padding: 15px 30px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        /* Empty Order History */
 
-        .navbar .logo {
-            color: #ff4757;
-            font-size: 24px;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        .nav-links a {
-            color: #333;
-            text-decoration: none;
-            margin-left: 30px;
-        }
-
-        .nav-links a:hover {
-            color: #ff4757;
-        }
-
-        @media (max-width: 768px) {
-            .profile-header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .order-header {
-                flex-direction: column;
-                gap: 10px;
-                text-align: center;
-            }
-        }
-
-        .cart-icon {
-            position: relative;
-            display: inline-block;
-        }
-
-        .cart-count {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background: #ff4757;
-            color: white;
-            border-radius: 50%;
-            padding: 2px 6px;
-            font-size: 12px;
-            min-width: 15px;
+        .empty-orders {
             text-align: center;
-            font-weight: bold;
+            padding: 45px 15px;
+            color: var(--muted);
         }
 
-        /* Add this new notification styles */
+        .empty-orders i {
+            display: block;
+            font-size: 42px;
+            color: var(--gold-dark);
+            margin-bottom: 15px;
+        }
+
+        .empty-orders p {
+            font-size: 16px;
+        }
+
+        /* Notifications */
+
         .notification {
             position: fixed;
             top: 20px;
             right: 20px;
             padding: 15px 25px;
-            border-radius: 8px;
-            color: white;
-            font-weight: 500;
+            border-radius: 10px;
+            color: var(--cream);
+            font-weight: 600;
             transform: translateX(150%);
             animation: slideIn 0.5s forwards;
             z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--gold);
+            background: linear-gradient(135deg, #171717, #252014);
         }
 
         .notification.success {
-            background: linear-gradient(45deg, #28a745, #20c997);
+            border-left: 4px solid var(--gold);
         }
 
         .notification.error {
-            background: linear-gradient(45deg, #dc3545, #ff4757);
+            border-left: 4px solid #C58B45;
         }
 
         @keyframes slideIn {
@@ -252,164 +345,562 @@
                 opacity: 0;
             }
         }
+
+        /* Responsive */
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .navbar .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .profile-container {
+                margin: 25px 15px;
+                padding: 15px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 15px;
+            }
+
+            .profile-info {
+                padding: 10px 0;
+                width: 100%;
+            }
+
+            .profile-info p {
+                justify-content: center;
+                font-size: 14px;
+            }
+
+            .profile-info h1 {
+                font-size: 27px;
+            }
+
+            .order-history {
+                padding: 20px 15px;
+            }
+
+            .order-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 25px;
+            }
+
+            .profile-pic {
+                width: 80px;
+                height: 80px;
+                min-width: 80px;
+                font-size: 40px;
+            }
+
+            .order-item {
+                font-size: 14px;
+            }
+
+            .order-total {
+                font-size: 15px;
+            }
+
+            .notification {
+                left: 15px;
+                right: 15px;
+                text-align: center;
+                padding: 13px 15px;
+            }
+        }
     </style>
 </head>
+
 <body>
+
+    <!-- Navbar -->
+
     <nav class="navbar">
-        <a href="finalp.html" class="logo">FoodieServes</a>
+
+        <a href="finalp.html" class="logo">Royal Bites</a>
+
         <div class="nav-links">
+
             <a href="finalp.html">Home</a>
+
             <a href="cart.html" class="cart-icon">
                 <i class="fa fa-shopping-cart"></i>
-                <span class="cart-count">0</span>
+                <span class="cart-count" style="display: none;">0</span>
             </a>
-            <a href="#" onclick="logout()">Logout</a>
+
+            <a href="#" onclick="logout(); return false;">Logout</a>
+
         </div>
+
     </nav>
 
+    <!-- Profile Container -->
+
     <div class="profile-container">
+
         <div class="profile-header">
-            <div class="profile-pic">
-               <img src="images/user.png" alt="user">
-            </div>
+
+            <div class="profile-pic" id="profileInitial">U</div>
+
             <div class="profile-info">
+
                 <h1 id="userName">User Name</h1>
-                <p id="userEmail">user@email.com</p>
-                <p id="userPhone">+91 1234567890</p>
-                <p id="userAddress">user address</p>
+
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    <span id="userEmail">user@email.com</span>
+                </p>
+
+                <p>
+                    <i class="fas fa-phone"></i>
+                    <span id="userPhone">+91 1234567890</span>
+                </p>
+
+                <p>
+                    <i class="fas fa-location-dot"></i>
+                    <span id="userAddress">User address</span>
+                </p>
+
             </div>
+
         </div>
+
+        <!-- Order History -->
 
         <div class="order-history">
+
             <h2>Order History</h2>
+
             <div id="ordersList">
-                <!-- Orders will be populated here -->
+
+                <div class="empty-orders">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading your orders...</p>
+                </div>
+
             </div>
+
         </div>
+
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Check if user is logged in
-            const userEmail = sessionStorage.getItem('userEmail');
-            if (!userEmail) {
-                window.location.href = 'login.html';
-                return;
+  <script>
+// ==================================
+// AUTHENTICATION HELPERS
+// ==================================
+
+function getAuthToken() {
+    return sessionStorage.getItem('authToken') ||
+           localStorage.getItem('authToken');
+}
+
+function getUserEmail() {
+    return sessionStorage.getItem('userEmail') ||
+           localStorage.getItem('userEmail');
+}
+
+function getUserDetail(key) {
+    return sessionStorage.getItem(key) ||
+           localStorage.getItem(key);
+}
+
+function clearAuthentication() {
+    const keys = [
+        'authToken',
+        'userEmail',
+        'userName',
+        'userPhone',
+        'userAddress'
+    ];
+
+    keys.forEach(key => {
+        sessionStorage.removeItem(key);
+        localStorage.removeItem(key);
+    });
+}
+
+
+// ==================================
+// LOAD PROFILE AND ORDER HISTORY
+// ==================================
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const userEmail = getUserEmail();
+    const authToken = getAuthToken();
+
+    if (!userEmail || !authToken) {
+        window.location.replace('login.html');
+        return;
+    }
+
+    loadUserDetails(userEmail);
+    loadOrderHistory();
+    updateCartCount();
+
+});
+
+
+// ==================================
+// UPDATE PROFILE INITIAL
+// ==================================
+
+function updateProfileInitial(name) {
+
+    const profileInitial = document.getElementById('profileInitial');
+
+    const firstLetter = name && name.trim()
+        ? name.trim().charAt(0).toUpperCase()
+        : 'U';
+
+    profileInitial.textContent = firstLetter;
+}
+
+
+// ==================================
+// LOAD USER DETAILS FROM MONGODB
+// ==================================
+
+async function loadUserDetails(userEmail) {
+
+    try {
+
+        const token = getAuthToken();
+
+        const response = await fetch(
+            `http://localhost:3000/api/user/${encodeURIComponent(userEmail)}`,
+            {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
             }
+        );
 
-            // Fetch user details from MongoDB
-            fetch(`http://localhost:3000/api/user/${userEmail}`)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('User not found');
-                    }
-                    return response.json();
-                })
-                .then(user => {
-                    // Update profile with user details from MongoDB
-                    document.getElementById('userName').textContent = user.name || 'User Name';
-                    document.getElementById('userEmail').textContent = user.email || 'user@email.com';
-                    document.getElementById('userPhone').textContent = user.phone || '+91 1234567890';
-                    document.getElementById('userAddress').textContent = user.address || 'user address';
-                })
-                .catch(error => {
-                    console.error('Error fetching user details:', error);
-                    // Fallback to sessionStorage if MongoDB fetch fails
-                    const userName = sessionStorage.getItem('userName') || 'User Name';
-                    const userEmail = sessionStorage.getItem('userEmail') || 'user@email.com';
-                    const userPhone = sessionStorage.getItem('userPhone') || '+91 1234567890';
-                    const userAddress = sessionStorage.getItem('userAddress') || 'user address';
+        if (response.status === 401 || response.status === 403) {
+            clearAuthentication();
+            window.location.replace('login.html');
+            return;
+        }
 
-                    document.getElementById('userName').textContent = userName;
-                    document.getElementById('userEmail').textContent = userEmail;
-                    document.getElementById('userPhone').textContent = userPhone;
-                    document.getElementById('userAddress').textContent = userAddress;
-                });
+        if (!response.ok) {
+            throw new Error('Unable to fetch user details');
+        }
 
-            // Load order history
-            loadOrderHistory();
-        });
+        const result = await response.json();
 
-        function loadOrderHistory() {
-            // Get orders from localStorage
-            const orders = JSON.parse(localStorage.getItem('orderHistory')) || [];
-            const ordersList = document.getElementById('ordersList');
+        // Supports either { user: {...} } or a direct user object
+        const user = result.user || result;
 
-            if (orders.length === 0) {
-                ordersList.innerHTML = '<p style="text-align: center; color: #666;">No orders yet</p>';
-                return;
+        const name = user.name || 'User Name';
+
+        document.getElementById('userName').textContent = name;
+        updateProfileInitial(name);
+
+        document.getElementById('userEmail').textContent =
+            user.email || userEmail;
+
+        document.getElementById('userPhone').textContent =
+            user.phone || 'Not provided';
+
+        document.getElementById('userAddress').textContent =
+            user.address || 'Not provided';
+
+    } catch (error) {
+
+        console.error('Error fetching user details:', error);
+
+        const userName = getUserDetail('userName') || 'User Name';
+
+        document.getElementById('userName').textContent = userName;
+        updateProfileInitial(userName);
+
+        document.getElementById('userEmail').textContent =
+            getUserDetail('userEmail') || 'user@email.com';
+
+        document.getElementById('userPhone').textContent =
+            getUserDetail('userPhone') || 'Not provided';
+
+        document.getElementById('userAddress').textContent =
+            getUserDetail('userAddress') || 'Not provided';
+
+        showNotification('Unable to refresh profile details.', 'error');
+    }
+}
+
+
+// ==================================
+// LOAD ORDER HISTORY FROM MONGODB
+// ==================================
+
+async function loadOrderHistory() {
+
+    const ordersList = document.getElementById('ordersList');
+
+    ordersList.innerHTML = `
+        <div class="empty-orders">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading your orders...</p>
+        </div>
+    `;
+
+    try {
+
+        const token = getAuthToken();
+
+        const response = await fetch(
+            'http://localhost:3000/api/orders',
+            {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
             }
+        );
 
-            ordersList.innerHTML = orders.map(order => `
-                <div class="order-card">
-                    <div class="order-header">
-                        <span class="order-id">Order #${order.orderId}</span>
-                        <span class="order-date">${order.date}</span>
-                        <span class="status-badge ${order.status === 'Delivered' ? 'status-delivered' : 'status-processing'}">
-                            ${order.status}
+        if (response.status === 401 || response.status === 403) {
+            clearAuthentication();
+            window.location.replace('login.html');
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error('Unable to load orders');
+        }
+
+        const data = await response.json();
+
+        const orders = Array.isArray(data.orders)
+            ? data.orders
+            : [];
+
+        if (orders.length === 0) {
+
+            ordersList.innerHTML = `
+                <div class="empty-orders">
+                    <i class="fas fa-receipt"></i>
+                    <p>No orders yet. Your orders will appear here.</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        ordersList.innerHTML = orders.map(order => {
+
+            const orderDate = order.date
+                ? new Date(order.date).toLocaleString('en-IN', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+                : 'Date unavailable';
+
+            const status = order.status || 'Processing';
+
+            const statusClass =
+                status.toLowerCase() === 'delivered'
+                    ? 'status-delivered'
+                    : 'status-processing';
+
+            const itemsHTML = (order.items || []).map(item => {
+
+                const quantity = Number(item.quantity) || 0;
+                const price = Number(item.price) || 0;
+
+                return `
+                    <div class="order-item">
+                        <span>
+                            ${escapeHTML(item.name || 'Food item')} x ${quantity}
                         </span>
+                        <span>₹${(price * quantity).toFixed(2)}</span>
                     </div>
+                `;
+
+            }).join('');
+
+            return `
+                <div class="order-card">
+
+                    <div class="order-header">
+
+                        <span class="order-id">
+                            Order #${escapeHTML(order.orderId || 'N/A')}
+                        </span>
+
+                        <span class="order-date">
+                            ${escapeHTML(orderDate)}
+                        </span>
+
+                        <span class="status-badge ${statusClass}">
+                            ${escapeHTML(status)}
+                        </span>
+
+                    </div>
+
                     <div class="order-items">
-                        ${order.items.map(item => `
-                            <div class="order-item">
-                                <span>${item.name} x ${item.quantity}</span>
-                                <span>₹${item.price * item.quantity}</span>
-                            </div>
-                        `).join('')}
+                        ${itemsHTML}
                     </div>
+
                     <div class="order-total">
                         <span>Total Amount</span>
-                        <span>₹${order.total}</span>
+                        <span>
+                            ₹${(Number(order.total) || 0).toFixed(2)}
+                        </span>
                     </div>
+
                 </div>
-            `).join('');
+            `;
+
+        }).join('');
+
+    } catch (error) {
+
+        console.error('Error loading order history:', error);
+
+        ordersList.innerHTML = `
+            <div class="empty-orders">
+                <i class="fas fa-exclamation-circle"></i>
+                <p>Unable to load your orders. Please try again.</p>
+            </div>
+        `;
+    }
+}
+
+
+// ==================================
+// ESCAPE DYNAMIC TEXT
+// ==================================
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, function(character) {
+
+        const characters = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        };
+
+        return characters[character];
+
+    });
+}
+
+
+// ==================================
+// UPDATE CART COUNT
+// ==================================
+
+function updateCartCount() {
+
+    const cartCount = document.querySelector('.cart-count');
+
+    if (!cartCount) return;
+
+    let cartItems = [];
+
+    try {
+
+        cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
+
+        if (!Array.isArray(cartItems)) {
+            cartItems = [];
         }
 
-        function showNotification(message, type = 'success') {
-            const notification = document.createElement('div');
-            notification.className = `notification ${type}`;
-            notification.textContent = message;
-            document.body.appendChild(notification);
+    } catch (error) {
 
-            // Remove notification after 3 seconds
-            setTimeout(() => {
-                notification.style.animation = 'fadeOut 0.5s forwards';
-                setTimeout(() => {
-                    notification.remove();
-                }, 500);
-            }, 3000);
-        }
+        console.error('Error reading cart:', error);
+        cartItems = [];
 
-        function logout() {
-            sessionStorage.clear();
-            showNotification('Successfully logged out!');
-            setTimeout(() => {
-                window.location.href = 'landing.html';
-            }, 1000);
-        }
+    }
 
-        // Function to update cart count
-        function updateCartCount() {
-            const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-            const cartCount = document.querySelector('.cart-count');
-            if (cartCount) {
-                cartCount.textContent = cartItems.length;
-                // Hide the count if it's 0
-                cartCount.style.display = cartItems.length > 0 ? 'inline' : 'none';
-            }
-        }
+    const totalItems = cartItems.reduce((total, item) => {
+        return total + (Number(item.quantity) || 0);
+    }, 0);
 
-        // Update cart count when page loads
-        document.addEventListener('DOMContentLoaded', () => {
-            updateCartCount();
-        });
+    cartCount.textContent = totalItems;
+    cartCount.style.display = totalItems > 0 ? 'inline' : 'none';
+}
 
-        // Listen for storage changes (in case cart is updated in another tab)
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'cartItems') {
-                updateCartCount();
-            }
-        });
-    </script>
-</body>
-</html> 
+
+// ==================================
+// LISTEN FOR CART CHANGES
+// ==================================
+
+window.addEventListener('storage', function(event) {
+
+    if (event.key === 'cart' || event.key === null) {
+        updateCartCount();
+    }
+
+});
+
+
+// ==================================
+// NOTIFICATION FUNCTION
+// ==================================
+
+function showNotification(message, type = 'success') {
+
+    const notification = document.createElement('div');
+
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+
+        notification.style.animation = 'fadeOut 0.5s forwards';
+
+        setTimeout(() => {
+            notification.remove();
+        }, 500);
+
+    }, 3000);
+}
+
+
+// ==================================
+// LOGOUT
+// ==================================
+
+function logout() {
+
+    clearAuthentication();
+
+    showNotification('Successfully logged out!');
+
+    setTimeout(() => {
+        window.location.href = 'landing.html';
+    }, 1000);
+
+}
+</script>  

@@ -3,38 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Success - FoodieServes</title>
+    <title>Order Success - Royal Bites</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            font-family: 'DM Sans', sans-serif;
+
+            background:
+                radial-gradient(circle at top, rgba(212, 175, 55, 0.10), transparent 40%),
+                #080808;
+
+            color: #F7F2E8;
+        }
+
         .success-container {
+            width: 100%;
+            max-width: 620px;
+            padding: 55px 35px;
+
             text-align: center;
-            padding: 50px 20px;
-            max-width: 600px;
-            margin: 0 auto;
+
+            background: linear-gradient(
+                145deg,
+                #171717,
+                #101010
+            );
+
+            border: 1px solid rgba(212, 175, 55, 0.30);
+            border-radius: 22px;
+
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
         }
+
         .success-icon {
-            color: #4CAF50;
-            font-size: 64px;
-            margin-bottom: 20px;
+            width: 100px;
+            height: 100px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 28px;
+
+            font-size: 55px;
+            font-weight: bold;
+            color: #D4AF37;
+
+            border: 2px solid #D4AF37;
+            border-radius: 50%;
+
+            background: rgba(212, 175, 55, 0.08);
+
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.12);
         }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #F1D889;
+
+            margin-bottom: 18px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #C0C0C0;
+            margin-bottom: 10px;
+        }
+
         .home-btn {
-            background-color: #528FF0;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 4px;
-            text-decoration: none;
             display: inline-block;
-            margin-top: 20px;
+
+            margin-top: 28px;
+            padding: 14px 32px;
+
+            background: linear-gradient(
+                135deg,
+                #D4AF37,
+                #F1D889
+            );
+
+            color: #080808;
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+
+            border-radius: 8px;
+            border: 1px solid #F1D889;
+
+            transition: all 0.3s ease;
+        }
+
+        .home-btn:hover {
+            background: transparent;
+            color: #F1D889;
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        @media (max-width: 600px) {
+            .success-container {
+                padding: 40px 22px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            p {
+                font-size: 15px;
+            }
+
+            .success-icon {
+                width: 85px;
+                height: 85px;
+                font-size: 46px;
+            }
         }
     </style>
 </head>
+
 <body>
+
     <div class="success-container">
+
         <div class="success-icon">✓</div>
+
         <h1>Order Successful!</h1>
-        <p>Thank you for your order. Your payment has been processed successfully.</p>
-        <p>You will receive an email confirmation shortly.</p>
-        <a href="finalp.html" class="home-btn">Return to Home</a>
+
+        <p>
+            Thank you for choosing Royal Bites.
+            Your payment has been processed successfully.
+        </p>
+
+        <p>
+            You will receive an email confirmation shortly.
+        </p>
+
+        <a href="finalp.html" class="home-btn">
+            Return to Home
+        </a>
+
     </div>
+
 </body>
-</html> 
+</html>

@@ -1,500 +1,396 @@
-body {
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --black: #080808;
+    --black-soft: #111111;
+    --black-card: #171717;
+
+    --gold: #D4AF37;
+    --gold-light: #F1D889;
+    --gold-dark: #A98524;
+
+    --cream: #F7F2E8;
+    --white: #FFFFFF;
+    --muted: #C0C0C0;
+
+    --border: rgba(212, 175, 55, 0.22);
+}
+
+/* General */
+
+* {
     margin: 0;
     padding: 0;
-    background-color: #f5f5f5;
+    box-sizing: border-box;
+}
+
+body {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    background:
+        radial-gradient(circle at top left, rgba(212, 175, 55, 0.08), transparent 35%),
+        var(--black);
+
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
 }
 
-.main-container {
-    flex: 1;
-    padding: 20px;
-}
+/* Navbar */
 
-.buy-section {
-    max-width: 1200px;
-    margin: 20px auto;
-    padding: 0 20px;
-}
-
-.buy-container {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 30px;
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.product-details {
-    padding: 20px;
-    border-right: 1px solid #eee;
-}
-
-.product-details h2 {
-    color: red;
-    margin-bottom: 20px;
-}
-
-.product-info {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 20px;
-}
-
-.product-info img {
-    width: 150px;
-    height: 150px;
-    border-radius: 8px;
-    object-fit: cover;
-}
-
-.info h3 {
-    margin: 0;
-    color: #333;
-    font-size: 24px;
-}
-
-.info p {
-    color: red;
-    font-size: 20px;
-    margin: 10px 0;
-}
-
-.quantity {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.quantity input {
-    width: 60px;
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-}
-
-.payment-section {
-    padding: 20px;
-}
-
-.payment-section h2 {
-    color: red;
-    margin-bottom: 20px;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    color: #333;
-    font-weight: 500;
-}
-
-.payment-methods {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.payment-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-}
-
-.payment-option:hover {
-    border-color: red;
-}
-
-.radio-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 16px;
-}
-
-.payment-details input {
+.navbar {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 16px;
-    transition: border-color 0.3s ease;
-}
+    min-height: 75px;
+    padding: 18px 7%;
 
-.payment-details input:focus {
-    border-color: red;
-    outline: none;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.order-summary {
-    margin-top: 30px;
-    padding: 20px;
-    background: #f9f9f9;
-    border-radius: 8px;
-}
-
-.order-summary h3 {
-    color: red;
-    margin-bottom: 15px;
-}
-
-.summary-item {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    margin: 10px 0;
-    font-size: 16px;
+
+    background: rgba(17, 17, 17, 0.95);
+    border-bottom: 1px solid var(--border);
 }
 
-.total {
-    font-weight: bold;
-    font-size: 1.2em;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid #ddd;
+.logo {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
 }
 
-.pay-button {
-    background: red;
-    color: white;
-    border: none;
-    padding: 15px;
-    width: 100%;
-    font-size: 18px;
+.logo span {
+    color: var(--gold);
+}
+
+.back-link {
+    color: var(--gold-light);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: var(--white);
+}
+
+/* Main Layout */
+
+.container {
+    width: min(1150px, 90%);
+    margin: 65px auto;
+
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 30px;
+
+    align-items: start;
+}
+
+/* Cards */
+
+.order-details,
+.price-summary {
+    background: var(--black-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.heading-line {
+    width: 4px;
+    height: 27px;
+    background: var(--gold);
     border-radius: 5px;
-    cursor: pointer;
-    margin-top: 20px;
-    transition: background 0.3s;
 }
 
-.pay-button:hover {
-    background: darkred;
+.section-heading h1,
+.section-heading h2 {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
 }
 
-footer {
-    background: red;
-    color: white;
-    text-align: center;
-    padding: 15px;
-    margin-top: auto;
-}
+/* Selected Item */
 
-@media (max-width: 768px) {
-    .buy-container {
-        grid-template-columns: 1fr;
-    }
-
-    .product-details {
-        border-right: none;
-        border-bottom: 1px solid #eee;
-    }
-
-    .product-info {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Add these quantity control styles */
-.quantity-control {
+.selected-item {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-top: 20px;
+    gap: 24px;
+
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
 }
 
-.quantity-control label {
-    font-size: 16px;
-    color: #333;
-    font-weight: 500;
-}
+.item-image {
+    width: 155px;
+    height: 155px;
+    flex-shrink: 0;
 
-.quantity-wrapper {
-    display: flex;
-    align-items: center;
-    border: 2px solid #ddd;
-    border-radius: 25px;
-    padding: 2px;
-    background: white;
-}
-
-.quantity-btn {
-    width: 30px;
-    height: 30px;
-    border: none;
-    border-radius: 50%;
-    background: red;
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.3s ease;
-}
-
-.quantity-btn:hover {
-    background: darkred;
-}
-
-.quantity-btn:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-}
-
-.quantity-wrapper input {
-    width: 40px;
-    border: none;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 500;
-    color: #333;
-    padding: 0 5px;
-    -moz-appearance: textfield;
-    background: transparent;
-}
-
-.quantity-wrapper input::-webkit-outer-spin-button,
-.quantity-wrapper input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-/* Add these checkout styles */
-.checkout-items {
-    width: 100%;
-    max-height: 400px;
-    overflow-y: auto;
-    padding-right: 10px;
-}
-
-.checkout-item {
-    display: flex;
-    align-items: center;
-    padding: 20px;
-    border-bottom: 1px solid #eee;
-    margin-bottom: 15px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.checkout-item:last-child {
-    border-bottom: none;
-}
-
-.checkout-item img {
-    width: 100px;
-    height: 100px;
     object-fit: cover;
-    border-radius: 8px;
-    margin-right: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
 }
 
-.item-details {
+.item-info {
     flex: 1;
 }
 
-.item-details h4 {
-    margin: 0 0 10px 0;
-    font-size: 18px;
-    color: #333;
-}
-
-.item-price, .item-quantity, .item-total {
-    margin: 5px 0;
-    color: #666;
-}
-
-.item-total {
-    margin-top: 10px;
-    font-weight: bold;
-    color: red;
-}
-
-/* Total price section */
-.total-price {
-    margin-top: 20px;
-    padding: 20px;
-    border-top: 2px solid #eee;
-    text-align: right;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.total-price h4 {
-    color: #333;
+.item-info h2 {
+    color: var(--cream);
+    font-size: 22px;
+    font-weight: 700;
     margin-bottom: 10px;
 }
 
-#totalPrice {
-    color: red;
-    font-size: 24px;
-    font-weight: bold;
+.item-info p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
 }
 
-/* Scrollbar styling */
-.checkout-items::-webkit-scrollbar {
-    width: 6px;
+.item-info .price {
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: 800;
+    margin-top: 12px;
 }
 
-.checkout-items::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 3px;
-}
-
-.checkout-items::-webkit-scrollbar-thumb {
-    background: red;
-    border-radius: 3px;
-}
-
-.checkout-items::-webkit-scrollbar-thumb:hover {
-    background: darkred;
-}
+/* Quantity */
 
 .quantity-control {
-    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.quantity-control > span {
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .quantity-wrapper {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
+
+    padding: 6px;
+    background: var(--black-soft);
+    border: 1px solid var(--border);
+    border-radius: 30px;
 }
 
 .quantity-btn {
-    width: 30px;
-    height: 30px;
-    border: none;
-    border-radius: 50%;
-    background: red;
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
+    width: 36px;
+    height: 36px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--black);
+
+    font-size: 23px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.3s ease;
 }
 
 .quantity-btn:hover {
-    background: darkred;
+    background: var(--white);
+    transform: scale(1.08);
 }
 
-#quantity {
-    width: 50px;
+.quantity-input {
+    width: 35px;
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--cream);
+
     text-align: center;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 5px;
+    font-size: 17px;
+    font-weight: 700;
 }
 
-.item-total {
+.quantity-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Price Summary */
+
+.price-summary {
+    position: sticky;
+    top: 25px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.price-row span:last-child {
+    color: var(--cream);
+    font-weight: 600;
+}
+
+.total-row {
     margin-top: 10px;
-    font-weight: bold;
-    color: red;
+    padding: 22px 0;
+
+    border-bottom: none;
+
+    color: var(--cream);
+    font-size: 18px;
+    font-weight: 800;
 }
 
-/* Responsive styles */
-@media screen and (max-width: 768px) {
-    .buy-container {
-        width: 95%;
-        padding: 10px;
-        margin: 10px auto;
+.total-row span:last-child {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* Payment Button */
+
+.razorpay-btn {
+    width: 100%;
+    padding: 17px 20px;
+    margin-top: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--black);
+
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.razorpay-btn span {
+    font-size: 22px;
+}
+
+.razorpay-btn:hover {
+    background: transparent;
+    color: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.15);
+}
+
+.secure-note {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+        margin: 40px auto;
     }
 
-    .checkout-item {
+    .price-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .back-link {
+        font-size: 13px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+        gap: 20px;
+    }
+
+    .order-details,
+    .price-summary {
+        padding: 22px 18px;
+    }
+
+    .section-heading h1,
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .selected-item {
         flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 15px;
+        align-items: flex-start;
+        gap: 18px;
     }
 
-    .checkout-item img {
-        width: 120px;
-        height: 120px;
-        margin-bottom: 15px;
-    }
-
-    .item-details {
+    .item-image {
         width: 100%;
+        height: 210px;
+    }
+
+    .item-info h2 {
+        font-size: 20px;
     }
 
     .quantity-control {
-        justify-content: center;
-        margin: 15px 0;
+        flex-wrap: wrap;
     }
 
-    .quantity-wrapper {
-        justify-content: center;
+    .price-row {
+        font-size: 15px;
     }
 
-    .quantity-btn {
-        width: 35px;
-        height: 35px;
-    }
-
-    #quantity {
-        width: 50px;
-        height: 35px;
-    }
-
-    .food-selections {
-        padding: 15px;
-    }
-
-    .selection-group {
-        margin-bottom: 20px;
-    }
-
-    .options label {
-        padding: 10px;
-    }
-
-    .total-price {
-        text-align: center;
-        padding: 15px;
-        margin-top: 20px;
+    .total-row span:last-child {
+        font-size: 21px;
     }
 }
-
-.delete-btn {
-    background: red !important;
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 10px;
-    width: 100%;
-    max-width: 200px;
-    transition: background-color 0.3s;
-}
-
-.delete-btn:hover {
-    background: darkred !important;
-} 

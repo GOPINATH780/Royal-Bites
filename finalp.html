@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FoodieServes</title>
+    <title> ♛ Royal Bites | Food Delivered with Royal Taste</title>
     <link rel="stylesheet" href="finalp.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script defer src="finalp.js"></script>
@@ -14,12 +14,12 @@
 
     <!-- Navbar -->
     <nav class="navbar">
-        <h1 class="logo">FoodieServes</h1>
+        <h1 class="logo">♛ Royal Bites</h1>
         <ul class="nav-links" id="navLinks">
             <li><a href="#">Home</a></li>
             <li><a href="#menu">Menu</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="#About">About</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="menu-toggle" onclick="toggleMenu()">
             <i class="fa fa-bars"></i>
@@ -30,26 +30,51 @@
                 <span class="cart-count">0</span>
             </a>
         </div>
-        <div class="admin-icon">
-            <i class="fa fa-user"></i>
-            <div class="admin-dropdown">
-                <a href="profile.html">Dashboard</a>
-                <a href="#" onclick="logout()">Logout</a>
-            </div>
-        </div>
+        
+<div class="admin-icon">
+    <i class="fa fa-user-circle"></i>
+    <div class="admin-dropdown">
+        <a href="profile.html">Dashboard</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Delicious Food, Delivered Fast!</h1>
-            <p>Order from the best restaurants near you.</p>
-            <div class="search-container">
-                <input type="text" placeholder="Search for food..." class="search-box">
-                <button class="search-button"><i class="fa fa-search"></i></button>
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-tagline">WELCOME TO ROYAL BITES</span>
+
+        <h1>Delicious Food,<br>Delivered Fast!</h1>
+
+        <p>
+            Experience the joy of exceptional food delivered straight to your doorstep.
+            Discover delicious meals, explore exciting flavors, and satisfy your cravings
+            with just a few clicks.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#menu" class="hero-btn">Explore Menu</a>
+            <a href="#contact" class="hero-btn secondary-btn">Contact Us</a>
+        </div>
+
+        <div class="hero-highlights">
+            <div>
+                <h3>Fresh</h3>
+                <span>Quality Ingredients</span>
+            </div>
+            <div>
+                <h3>Fast</h3>
+                <span>Quick Delivery</span>
+            </div>
+            <div>
+                <h3>Delicious</h3>
+                <span>Unforgettable Taste</span>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- Categories -->
     <section class="categories">
@@ -172,7 +197,7 @@
 
         <!-- Food Item 3 -->
         <div class="food-item">
-            <img src="images/french fries.jpg" alt="Pasta">
+            <img src="images/french fries.jpg" alt="french fries">
             <h3>Loaded French Fries</h3>
             <p>Crispy fries topped with cheese,jalapeños,and tangy sauces.</p>
             <span class="price">₹120</span>
@@ -184,7 +209,7 @@
 
         <!-- Food Item 4 -->
         <div class="food-item">
-            <img src="images/chicken wrap.jpg" alt="Salad">
+            <img src="images/chicken wrap.jpg" alt="chicken wrap">
             <h3>Grilled Chicken Wrap </h3>
             <p>Succulent grilled chicken with fresh veggies in a soft tortilla.</p>
             <span class="price">₹220</span>
@@ -196,7 +221,7 @@
 
         <!-- Food Item 5 -->
         <div class="food-item">
-            <img src="images/bbq.jpg" alt="Ice Cream">
+            <img src="images/bbq.jpg" alt="chicken wings">
             <h3>BBQ Chicken Wings</h3>
             <p>Smoky, spicy, and perfectly glazed BBQ chicken wings.</p>
             <span class="price">₹280</span>
@@ -208,7 +233,7 @@
 
         <!-- Food Item 6 -->
         <div class="food-item">
-            <img src="images/" alt="Coffee">
+            <img src="images/gb.jpg" alt="garlic bread">
             <h3>Cheesy Garlic Bread</h3>
             <p>Warm, crispy garlic bread loaded with melted cheese.</p>
             <span class="price">₹100</span>
@@ -226,7 +251,7 @@
     
    <!-- Food Item 1 -->
 <div class="food-item">
-    <img src="moong_dal_chilla.jpg" alt="Moong Dal Chilla">
+    <img src="images/moong dall.jpg" alt="Moong Dal Chilla">
     <h3>Moong Dal Chilla</h3>
     <p>Protein-rich lentil pancakes with chutney.</p>
     <span class="price">₹150</span>
@@ -238,7 +263,7 @@
 
 <!-- Food Item 2 -->
 <div class="food-item">
-    <img src="sprout_salad.jpg" alt="Sprout Salad">
+    <img src="images/sproutsalad.jpg" alt="Sprout Salad">
     <h3>Sprout Salad</h3>
     <p>A crunchy mix of sprouts, veggies, and lemon.</p>
     <span class="price">₹120</span>
@@ -250,7 +275,7 @@
 
 <!-- Food Item 3 -->
 <div class="food-item">
-    <img src="ragi_dosa.jpg" alt="Ragi Dosa">
+    <img src="images/ragidosa.jpg" alt="Ragi Dosa">
     <h3>Ragi Dosa</h3>
     <p>Crispy dosa made with nutritious ragi flour.</p>
     <span class="price">₹180</span>
@@ -262,7 +287,7 @@
 
 <!-- Food Item 4 -->
 <div class="food-item">
-    <img src="paneer_bhurji.jpg" alt="Paneer Bhurji">
+    <img src="images/paneerbhurji.jpg" alt="Paneer Bhurji">
     <h3>Paneer Bhurji</h3>
     <p>Scrambled paneer with mild spices and veggies.</p>
     <span class="price">₹200</span>
@@ -274,7 +299,7 @@
 
 <!-- Food Item 5 -->
 <div class="food-item">
-    <img src="khichdi_bowl.jpg" alt="Khichdi Bowl">
+    <img src="images/kichdi.jpg" alt="Khichdi Bowl">
     <h3>Khichdi Bowl</h3>
     <p>A wholesome mix of rice, lentils, and ghee.</p>
     <span class="price">₹170</span>
@@ -286,7 +311,7 @@
 
 <!-- Food Item 6 -->
 <div class="food-item">
-    <img src="masala_buttermilk.jpg" alt="Masala Buttermilk">
+    <img src="images/masalabuttermilk.jpg" alt="Masala Buttermilk">
     <h3>Masala Buttermilk</h3>
     <p>Refreshing spiced buttermilk for digestion.</p>
     <span class="price">₹90</span>
@@ -304,7 +329,7 @@
         
         <!-- Food Item 1 -->
         <div class="food-item">
-            <img src="pizza.jpg" alt="Pizza">
+            <img src="images/chocolatelc.jpg" alt="chocolate lava cake">
             <h3>Chocolate Lava Cake</h3>
             <p>Warm, gooey chocolate cake with a molten center.</p>
             <span class="price">₹199</span>
@@ -316,7 +341,7 @@
 
         <!-- Food Item 2 -->
         <div class="food-item">
-            <img src="pizza.jpg" alt="Burger">
+            <img src="images/Classictiramisu.jpg" alt="tiramisu">
             <h3>Classic Tiramisu</h3>
             <p>Layers of coffee-soaked sponge and mascarpone cream.</p>
             <span class="price">₹280</span>
@@ -328,7 +353,7 @@
 
         <!-- Food Item 3 -->
         <div class="food-item">
-            <img src="images/strawberry cheesecake.jpg" alt="strawberry cheescake">
+            <img src="images/s cheesecake.jpg" alt="strawberry cheescake">
             <h3>Strawberry Cheesecake</h3>
             <p>Creamy cheesecake with fresh strawberry topping.</p>
             <span class="price">₹165</span>
@@ -352,7 +377,7 @@
 
         <!-- Food Item 5 -->
         <div class="food-item">
-            <img src="images/Chocolate ice cream.jpg" alt="chocolate ice Cream">
+            <img src="images/c icecream.jpg" alt="chocolate ice Cream">
             <h3>Chocolate Ice Cream</h3>
             <p>Creamy and rich chocolate ice cream.</p>
             <span class="price">₹80</span>
@@ -364,7 +389,7 @@
 
         <!-- Food Item 6 -->
         <div class="food-item">
-            <img src="pizza.jpg" alt="Coffee">
+            <img src="images/mango.jpg" alt="mango mousse">
             <h3>Mango Mousse</h3>
             <p>A light and airy mango-flavored dessert.</p>
             <span class="price">₹160</span>
@@ -383,7 +408,7 @@
        
        <!-- Food Item 1 -->
        <div class="food-item">
-           <img src="images/cold coffe.jpg" alt="cold coffee">
+           <img src="images/cold coffee.jpg" alt="cold coffee">
            <h3>Classic Cold Coffee</h3>
            <p>Chilled and creamy coffee blended to perfection.</p>
            <span class="price">₹150</span>
@@ -443,7 +468,7 @@
 
            <!-- Food Item 6 -->
            <div class="food-item">
-               <img src="images/cuppacino.jpg" alt="Cappuccino">
+               <img src="images/cappuccino.jpg" alt="Cappuccino">
                <h3>Hot Cappuccino</h3>
                <p>Freshly brewed coffee with frothy milk.</p>
                <span class="price">₹260</span>
@@ -466,74 +491,81 @@
             </div>
 
        </div>
-    </section>
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <h2>What Our Customers Say</h2>
-        <div class="testimonial-container">
-            <div class="testimonial">
-                <p>"Amazing food and quick delivery!"</p>
-                <span>- John Doe</span>
-            </div>
-            <div class="testimonial">
-                <p>"Great service and delicious meals!"</p>
-                <span>- Jane Smith</span>
-            </div>
+ <!-- About Section -->
+<section class="testimonials" id="About">
+    <h2>About Royal Bites</h2>
+    <div class="testimonial-container">
+
+        <div class="testimonial">
+            <p>Royal Bites is dedicated to serving delicious, high-quality food that brings happiness to every meal.</p>
+            <span>Our Story</span>
         </div>
-    </section>
+
+        <div class="testimonial">
+            <p>Our mission is to make ordering food simple, convenient, and enjoyable for everyone.</p>
+            <span>Our Mission</span>
+        </div>
+
+        <div class="testimonial">
+            <p>We believe in fresh ingredients, great taste, and maintaining high food quality.</p>
+            <span>Our Commitment</span>
+        </div>
+
+        <div class="testimonial">
+            <p>We aim to provide a memorable food experience with reliable service and quick delivery.</p>
+            <span>Our Vision</span>
+        </div>
+
+        <div class="testimonial">
+            <p>From delicious meals to delightful desserts, we offer something for every food lover.</p>
+            <span>Our Quality</span>
+        </div>
+
+        <div class="testimonial">
+            <p>Customer satisfaction is our priority. We strive to make every order a wonderful experience.</p>
+            <span>Customer First</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <h2>Contact Us</h2>
+    <p class="contact-subtitle">We would love to hear from you!</p>
+
+    <form class="contact-form" id="contactForm">
+        <input
+            type="text"
+            id="contactName"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="tel"
+            id="contactMobile"
+            placeholder="Mobile Number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+        >
+
+        <textarea
+            id="contactMessage"
+            placeholder="Write your message..."
+            rows="5"
+            required
+        ></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
 
     <!-- Footer -->
     <footer>
-    <p>© 2024 FoodieServes. All rights reserved.</p>
+    <p>© 2026 ♛ Royal Bites. All rights reserved.</p>
     </footer>
-
-    <style>
-        .admin-icon {
-            position: relative;
-            margin-left: 20px;
-            cursor: pointer;
-        }
-
-        .admin-icon i {
-            font-size: 24px;
-            color: #ff4757;
-            transition: color 0.3s ease;
-        }
-
-        .admin-icon:hover i {
-            color: #ff6b81;
-        }
-
-        .admin-dropdown {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            border-radius: 8px;
-            padding: 10px 0;
-            min-width: 180px;
-            display: none;
-            z-index: 1000;
-        }
-
-        .admin-icon:hover .admin-dropdown {
-            display: block;
-        }
-
-        .admin-dropdown a {
-            display: block;
-            padding: 10px 20px;
-            color: #333;
-            text-decoration: none;
-            transition: background-color 0.3s ease;
-        }
-
-        .admin-dropdown a:hover {
-            background-color: #f8f9fa;
-            color: #ff4757;
-        }
-    </style>
 
     <script>
         // Add this function to load user data
@@ -560,18 +592,118 @@
                 }, 500);
             }, 3000);
         }
+function logout() {
+    sessionStorage.clear();
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userPhone');
+    localStorage.removeItem('userAddress');
 
-        function logout() {
-            sessionStorage.clear();
-            showNotification('Successfully logged out!');
-            setTimeout(() => {
-                window.location.href = 'landing.html';
-            }, 1000);
+    showNotification(
+        'Success!',
+        'Successfully logged out!',
+        'success'
+    );
+
+    setTimeout(() => {
+        window.location.href = 'landing.html';
+    }, 1000);
+}
+        // ======================================
+// CONTACT FORM SUBMISSION
+// ======================================
+
+document.getElementById('contactForm').addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const submitButton = this.querySelector('button[type="submit"]');
+
+    const contactData = {
+        name: document.getElementById('contactName').value.trim(),
+        mobile: document.getElementById('contactMobile').value.trim(),
+        message: document.getElementById('contactMessage').value.trim()
+    };
+
+    if (!contactData.name || !contactData.mobile || !contactData.message) {
+        showNotification('Please fill in all fields.', 'error');
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(contactData.mobile)) {
+        showNotification('Enter a valid 10-digit mobile number.', 'error');
+        return;
+    }
+
+    try {
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending...';
+
+        const response = await fetch('http://localhost:3000/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(contactData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+
+            showNotification(data.message, 'success');
+
+            document.getElementById('contactForm').reset();
+
+        } else {
+
+            showNotification(
+                data.message || 'Unable to submit your message.',
+                'error'
+            );
+
         }
+
+    } catch (error) {
+
+        console.error('Contact submission error:', error);
+
+        showNotification(
+            'Server connection failed. Please try again.',
+            'error'
+        );
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Message';
+
+    }
+
+});
 
         // Call this function when page loads
         document.addEventListener('DOMContentLoaded', loadUserData);
+
+        const adminIcon = document.querySelector('.admin-icon');
+const adminDropdown = document.querySelector('.admin-dropdown');
+
+adminIcon.addEventListener('click', function (event) {
+    event.stopPropagation();
+    adminDropdown.classList.toggle('show');
+});
+
+adminDropdown.addEventListener('click', function (event) {
+    event.stopPropagation();
+});
+
+document.addEventListener('click', function () {
+    adminDropdown.classList.remove('show');
+});
     </script>
+
 
 </body>
 </html>
