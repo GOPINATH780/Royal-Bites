@@ -8,7 +8,9 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const Razorpay = require('razorpay');
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const app = express();
 
@@ -52,27 +54,20 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-   address: String,
+    address: String,
 
-resetPasswordToken: {
-    type: String,
-    default: null
-},
+    resetPasswordToken: {
+        type: String,
+        default: null
+    },
 
-resetPasswordExpires: {
-    type: Date,
-    default: null
-}
+    resetPasswordExpires: {
+        type: Date,
+        default: null
+    }
 });
 
 const User = mongoose.model('User', userSchema);
-const mailTransporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
 
 // ================================
 // ORDER MODEL
@@ -148,6 +143,7 @@ const orderSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 const Order = mongoose.model('Order', orderSchema);
+
 // ================================
 // CONTACT MODEL
 // ================================
@@ -724,7 +720,9 @@ app.get('/api/orders', authenticateToken, async (req, res) => {
 // ======================================
 
 app.post('/api/reset-password', async (req, res) => {
+
     try {
+
         const email = String(req.body.email || '').trim().toLowerCase();
 
         if (!email) {
@@ -734,7 +732,8 @@ app.post('/api/reset-password', async (req, res) => {
             });
         }
 
-        if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+        // Check Resend configuration
+        if (!process.env.RESEND_API_KEY) {
             return res.status(503).json({
                 success: false,
                 message: 'Email service is not configured.'
@@ -768,10 +767,15 @@ app.post('/api/reset-password', async (req, res) => {
         const resetUrl =
             `${process.env.FRONTEND_URL}?token=${resetToken}`;
 
-        await mailTransporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: user.email,
+        // Send password reset email using Resend
+        const { data, error } = await resend.emails.send({
+
+            from: 'Royal Bites <onboarding@resend.dev>',
+
+            to: [user.email],
+
             subject: 'Royal Bites - Password Reset',
+
             html: `
                 <div style="font-family:Arial,sans-serif; padding:25px;">
                     <h2 style="color:#D4AF37;">Royal Bites</h2>
@@ -801,7 +805,21 @@ app.post('/api/reset-password', async (req, res) => {
                     <p>If you did not request this, ignore this email.</p>
                 </div>
             `
+
         });
+
+        if (error) {
+
+            console.error('Resend email error:', error);
+
+            return res.status(500).json({
+                success: false,
+                message: 'Unable to send reset email. Please try again.'
+            });
+
+        }
+
+        console.log('Reset email accepted by Resend:', data?.id);
 
         res.json({
             success: true,
@@ -809,22 +827,26 @@ app.post('/api/reset-password', async (req, res) => {
         });
 
     } catch (error) {
+
         console.error('Reset email error:', error);
 
         res.status(500).json({
             success: false,
             message: 'Unable to send reset email. Please try again.'
         });
-    }
-});
 
+    }
+
+});
 
 // ======================================
 // UPDATE PASSWORD
 // ======================================
 
 app.post('/api/update-password', async (req, res) => {
+
     try {
+
         const { token, newPassword } = req.body;
 
         if (!token || !newPassword) {
@@ -874,13 +896,16 @@ app.post('/api/update-password', async (req, res) => {
         });
 
     } catch (error) {
+
         console.error('Update password error:', error);
 
         res.status(500).json({
             success: false,
             message: 'Unable to update password.'
         });
+
     }
+
 });
 
 // ================================
@@ -948,6 +973,7 @@ app.post('/api/contact', async (req, res) => {
     }
 
 });
+
 // ================================
 // LOGOUT / SERVER
 // ================================
